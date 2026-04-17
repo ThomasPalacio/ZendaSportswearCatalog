@@ -1,0 +1,765 @@
+{
+  "_readme": "MINI-BASE DE DATOS DE ZendaCatalog. Editá este archivo para actualizar precios, talles y estado. El sitio web lo lee automáticamente. SOLD: si 'sold' es true, la card muestra el badge VENDIDA.",
+  "products": [
+
+    {
+      "id": "alaska",
+      "name": "Alaska",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Alaska.png"]
+    },
+
+    {
+      "id": "bfn",
+      "name": "BFN",
+      "type": "remera",
+      "color": "Verde Militar",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/BFNFrente.png", "Images/Catalogo/BFNDorso.png"]
+    },
+
+    {
+      "id": "buccaneers_nfl",
+      "name": "Buccaneers NFL",
+      "type": "remera",
+      "color": "Marrón / Rojo",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/BuccaneersNFL.jpg"]
+    },
+
+    {
+      "id": "buzo_celeste_billingsley",
+      "name": "Buzo Celeste Billingsley",
+      "type": "buzo",
+      "color": "Celeste",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/BuzoCelesteBillingsley.png"]
+    },
+
+    {
+      "id": "buzo_jerzees_gris",
+      "name": "Buzo Jerzees Gris",
+      "type": "buzo",
+      "color": "Gris",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/buzoJerzeesGris.png"]
+    },
+
+    {
+      "id": "buzo_negro_x2",
+      "name": "Buzo Negro X2",
+      "type": "buzo",
+      "color": "Negro / Gris",
+      "sizes": ["XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/BuzoNegroX2.png"]
+    },
+
+    {
+      "id": "buzo_rosa_style_co",
+      "name": "Buzo Rosa Style & Co",
+      "type": "buzo",
+      "color": "Rosa Fucsia",
+      "sizes": ["S", "M"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/BuzoRosaStyle&CoRosa.png"]
+    },
+
+    {
+      "id": "buzo_rvca_gris",
+      "name": "Buzo RVCA Gris Hombre",
+      "type": "buzo",
+      "color": "Gris",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/BuzoRVCAGrisHombre.png"]
+    },
+
+    {
+      "id": "buzo_shelby_whippets",
+      "name": "Buzo Shelby Whippets",
+      "type": "buzo",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/BuzoShelbyWhippetsNegroHombre.png"]
+    },
+
+    {
+      "id": "buzo_time_tru_arcoiris",
+      "name": "Buzo Time & Tru Arco Iris",
+      "type": "buzo",
+      "color": "Multicolor",
+      "sizes": ["S", "M"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/BuzoTime&TruArcoIris.png"]
+    },
+
+    {
+      "id": "buzo_verde_time_tru",
+      "name": "Buzo Verde Time & Tru",
+      "type": "buzo",
+      "color": "Verde",
+      "sizes": ["S", "M"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/BuzoVerdeTime&Tru.png"]
+    },
+
+    {
+      "id": "campera_bordo_x2",
+      "name": "Campera Bordo X2 Hombre",
+      "type": "campera",
+      "color": "Bordo / Negro / Gris",
+      "sizes": ["XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/CamperaBordoX2Hombre.png"]
+    },
+
+    {
+      "id": "campera_champions_negra",
+      "name": "Campera Champions Negra",
+      "type": "campera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/CamperaChampionsNegraHombre.png"]
+    },
+
+    {
+      "id": "campera_nike_mujer_gris",
+      "name": "Campera Nike Mujer Gris",
+      "type": "campera",
+      "color": "Gris",
+      "sizes": ["S", "M"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/CamperaNikeMujerGris.png"]
+    },
+
+    {
+      "id": "campera_puma_verde",
+      "name": "Campera Puma Mujer Verde",
+      "type": "campera",
+      "color": "Verde",
+      "sizes": ["S", "M"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/CamperaPumaMujerPushVerde.png"]
+    },
+
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "type": "remera",
+      "color": "Roja",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/ChristmasFrente.png"]
+    },
+
+    {
+      "id": "csg",
+      "name": "CSG",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/CSGFrente.png"]
+    },
+
+    {
+      "id": "falls",
+      "name": "Falls",
+      "type": "remera",
+      "color": "Naranja",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Falls.jpg"]
+    },
+
+    {
+      "id": "gildan_marron",
+      "name": "Gildan Marrón",
+      "type": "remera",
+      "color": "Marrón",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/GildanMarron.jpg"]
+    },
+
+    {
+      "id": "hanover_soccer",
+      "name": "Hanover Soccer",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/HanoverSoccer.jpg", "Images/Catalogo/HanoverSoccerDorso.jpg"]
+    },
+
+    {
+      "id": "hawkeye_nation",
+      "name": "Hawkeye Nation",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraHawkeyeNation.jpg"]
+    },
+
+    {
+      "id": "hurley",
+      "name": "Hurley",
+      "type": "remera",
+      "color": "Gris Claro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteHurley.png"]
+    },
+
+    {
+      "id": "ibahs",
+      "name": "IBAHS",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/IBAHSFrente.png"]
+    },
+
+    {
+      "id": "jerzees_verde",
+      "name": "Jerzees Verde",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/JerzeesVerde.png"]
+    },
+
+    {
+      "id": "kalenji",
+      "name": "Kalenji",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/kalenji.jpg"]
+    },
+
+    {
+      "id": "lamb",
+      "name": "Lamb",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": true,
+      "images": ["Images/Catalogo/LambFrenteVendida.png"]
+    },
+
+    {
+      "id": "lee_azul",
+      "name": "Lee Azul",
+      "type": "remera",
+      "color": "Azul Celeste",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteLee.png", "Images/Catalogo/RemeraFrenteLee (1).png", "Images/Catalogo/RemeraFrenteLee (2).png"]
+    },
+
+    {
+      "id": "limited",
+      "name": "Limited",
+      "type": "remera",
+      "color": "Negro / Gris",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteLimited.png", "Images/Catalogo/RemeraFrenteLimited (1).png"]
+    },
+
+    {
+      "id": "massachusetts",
+      "name": "Massachusetts",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteMassachusetts.png"]
+    },
+
+    {
+      "id": "massachusetts_vendida",
+      "name": "Massachusetts",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": true,
+      "images": ["Images/Catalogo/MassachusettsVendida.jpg"]
+    },
+
+    {
+      "id": "nb",
+      "name": "New Balance",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/nb.jpg"]
+    },
+
+    {
+      "id": "negra_tek_gear",
+      "name": "Negra Tek Gear",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/NegraTekGearFrente.png"]
+    },
+
+    {
+      "id": "nike_g_baseball",
+      "name": "Nike G Baseball",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["S", "M"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Nike G Baseball.png"]
+    },
+
+    {
+      "id": "nike_trail",
+      "name": "Nike Trail",
+      "type": "remera",
+      "color": "Azul Celeste",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/nikeTrail.png"]
+    },
+
+    {
+      "id": "nike_vendida",
+      "name": "Nike",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": true,
+      "images": ["Images/Catalogo/RemeraFrenteNikeVendida.png"]
+    },
+
+    {
+      "id": "old_navy_marron",
+      "name": "Old Navy Marrón",
+      "type": "remera",
+      "color": "Marrón",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/OldNavyMarron.png"]
+    },
+
+    {
+      "id": "old_navy",
+      "name": "Old Navy",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteOldNavy.png"]
+    },
+
+    {
+      "id": "olympics",
+      "name": "Olympics",
+      "type": "remera",
+      "color": "Bordo",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteOlympics.png"]
+    },
+
+    {
+      "id": "oregon",
+      "name": "Oregon",
+      "type": "remera",
+      "color": "Verde / Amarillo",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Oregon.jpg"]
+    },
+
+    {
+      "id": "original",
+      "name": "Original",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteOriginal.png", "Images/Catalogo/RemeraFrenteOriginal (1).png"]
+    },
+
+    {
+      "id": "owl",
+      "name": "OWL",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/OWLFrente.png"]
+    },
+
+    {
+      "id": "peak_geek",
+      "name": "Peak Geek",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrentePeakGeek.png"]
+    },
+
+    {
+      "id": "penfield_sports_gris",
+      "name": "Penfield Sports Gris",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrentePenfieldSportsGris.png", "Images/Catalogo/PenfieldSportsEdGris.png"]
+    },
+
+    {
+      "id": "penfield_sports_verde",
+      "name": "Penfield Sports Verde",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/PenfieldEdSportsVerde.png"]
+    },
+
+    {
+      "id": "puertorico",
+      "name": "Puerto Rico",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Puertorico.jpg"]
+    },
+
+    {
+      "id": "red_sox_new_local",
+      "name": "Red Sox New Local",
+      "type": "remera",
+      "color": "Rojo / Azul",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/FrenteRedSoxNewLocal.png", "Images/Catalogo/DorsoRedSoxNewLocal.png"]
+    },
+
+    {
+      "id": "remera_1989",
+      "name": "1989 T.S.",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrente1989.png"]
+    },
+
+    {
+      "id": "remera_athletic_negra",
+      "name": "Athletic Negra",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Remera Athletic Negra.jpg"]
+    },
+
+    {
+      "id": "remera_dom",
+      "name": "DOM Make Your Own Luck",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Remera DOM Make Your Own Luck.jpg", "Images/Catalogo/Remera DOM Make Your Own Lucklogo.jpg"]
+    },
+
+    {
+      "id": "remera_gildan_negra",
+      "name": "Gildan Essentials Negra",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Remera Gildan Essentials Negra.jpg"]
+    },
+
+    {
+      "id": "remera_j_crew",
+      "name": "J. Crew Bait & Tackle",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": true,
+      "images": ["Images/Catalogo/Remera J CREW Bait & TackleVendida.jpg"]
+    },
+
+    {
+      "id": "remera_vineyard_vines",
+      "name": "Vineyard Vines Performance",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Remera Vineyard vines Performance Trainingmanga.jpg"]
+    },
+
+    {
+      "id": "bears_vendida",
+      "name": "Chicago Bears NFL",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": true,
+      "images": ["Images/Catalogo/RemeraFrenteBearsVendida.png", "Images/Catalogo/RemeraDorsoBearsVendida.png"]
+    },
+
+    {
+      "id": "big_win",
+      "name": "Big Win",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteBigWin.png"]
+    },
+
+    {
+      "id": "boston",
+      "name": "Boston",
+      "type": "remera",
+      "color": "Amarillo",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteBoston.png"]
+    },
+
+    {
+      "id": "eden_valley",
+      "name": "Eden Valley",
+      "type": "remera",
+      "color": "Bordo",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteEdenValley.png"]
+    },
+
+    {
+      "id": "hollister_vendida",
+      "name": "Hollister",
+      "type": "remera",
+      "color": "Rojo",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": true,
+      "images": ["Images/Catalogo/RemeraFrenteHollisterVendida.png"]
+    },
+
+    {
+      "id": "rko_2025",
+      "name": "RKO 2025",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteRKO2025.png"]
+    },
+
+    {
+      "id": "rochester_champions",
+      "name": "Rochester Champions",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteRochesterChampions.png"]
+    },
+
+    {
+      "id": "san_diego",
+      "name": "San Diego",
+      "type": "remera",
+      "color": "Naranja",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/SanDiego.png"]
+    },
+
+    {
+      "id": "shein",
+      "name": "Shein",
+      "type": "remera",
+      "color": "Negro / Blanco",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteShein.png"]
+    },
+
+    {
+      "id": "spiderman",
+      "name": "Spiderman",
+      "type": "remera",
+      "color": "Rojo / Azul",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/Spiderman.png"]
+    },
+
+    {
+      "id": "super_bowl",
+      "name": "Super Bowl",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteSuperBowl.png"]
+    },
+
+    {
+      "id": "ridgeout_rosa",
+      "name": "Ridgeout Rosa",
+      "type": "remera",
+      "color": "Rosa",
+      "sizes": ["S", "M"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RidgeoutRosa.png"]
+    },
+
+    {
+      "id": "twenty_matchbox",
+      "name": "Twenty Matchbox",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/TwentyMatchboxFrnete.png"]
+    },
+
+    {
+      "id": "under_armour",
+      "name": "Under Armour",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/UnderArmour.jpg", "Images/Catalogo/UnderArmourDorso.jpg"]
+    },
+
+    {
+      "id": "university_wtrack",
+      "name": "University W Track",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": ["M", "L"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemerauniversityWtrack.jpg", "Images/Catalogo/RemerauniversityWtrackDorsoHenryFord.jpg"]
+    },
+
+    {
+      "id": "winners_train",
+      "name": "Winners Train",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/RemeraFrenteWinnersTrain.png"]
+    },
+
+    {
+      "id": "yankees",
+      "name": "Yankees",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": ["M", "L", "XL"],
+      "price": "",
+      "sold": false,
+      "images": ["Images/Catalogo/ImagenFrenteYankees.png"]
+    }
+
+  ]
+}

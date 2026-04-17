@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenda Sportswear â€” CatÃ¡logo Oficial</title>
+  <meta name="description"
+    content="CatÃ¡logo oficial de Zenda Sportswear. Remeras, buzos y camperas de primera calidad. DescubrÃ­ nuestra colecciÃ³n deportiva." />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --black: #080808;
+      --surface: #111114;
+      --surface-2: #18181c;
+      --surface-3: #222228;
+      --border: rgba(255, 255, 255, 0.08);
+      --white: #f5f5f5;
+      --muted: #888;
+      --accent: #e8ff00;
+      /* Electric yellow â€” energy */
+      --accent-dim: rgba(232, 255, 0, 0.12);
+      --accent-glow: rgba(232, 255, 0, 0.35);
+      --red: #ff3c3c;
+      --radius: 4px;
+      --header-h: 72px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* ============================================================
+       SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background: rgba(8, 8, 8, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 900;
+      transition: background 0.4s;
+    }
+
+    header.scrolled {
+      background: rgba(8, 8, 8, 0.97);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px var(--accent-glow);
+      transition: box-shadow 0.4s;
+    }
+
+    .logo-wrap:hover .logo-badge {
+      box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(232, 255, 0, 0.15);
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name .zenda {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .brand-name .tagline {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-badge {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    /* ============================================================
+       HERO BANNER
+    ============================================================ */
+    .hero {
+      margin-top: var(--header-h);
+      height: 320px;
+      background:
+        linear-gradient(135deg, rgba(232, 255, 0, 0.04) 0%, transparent 60%),
+        linear-gradient(to bottom, #111114, #080808);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: 'ZENDA';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22vw;
+      color: rgba(255, 255, 255, 0.025);
+      letter-spacing: 0.1em;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateX(-2%);
+      }
+
+      to {
+        transform: translateX(2%);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: heroFadeUp 0.8s 0.2s ease forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 7vw, 80px);
+      letter-spacing: 6px;
+      background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: heroFadeUp 0.8s 0.4s ease forwards;
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: heroFadeUp 0.8s 0.6s ease forwards;
+    }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================================
+       FILTERS BAR
+    ============================================================ */
+    .filters-wrap {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 800;
+      background: rgba(17, 17, 20, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filters-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 8px;
+    }
+
+    .filter-pill {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.25s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .filter-pill:hover,
+    .filter-pill:focus {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .filter-pill option {
+      background: var(--surface-2);
+      color: var(--white);
+    }
+
+    .results-count {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .results-count span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       SECTION GROUP HEADERS
+    ============================================================ */
+    .group-header {
+      padding: 48px 48px 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.6s ease;
+    }
+
+    .group-header.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .group-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+
+    .group-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .group-count {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      border: 1px solid var(--accent-dim);
+      border-radius: 20px;
+      padding: 3px 12px;
+    }
+
+    /* ============================================================
+       PRODUCT GRID
+    ============================================================ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2px;
+      padding: 24px 48px 48px;
+    }
+
+    /* ============================================================
+       PRODUCT CARD
+    ============================================================ */
+    .card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 3/4;
+      background: var(--surface-2);
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.4s;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card:hover {
+      box-shadow: 0 0 0 1px var(--accent);
+      z-index: 2;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      display: block;
+    }
+
+    .card:hover img {
+      transform: scale(1.07);
+    }
+
+    /* shimmer while loading */
+    .card .shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.04) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      from {
+        background-position: -200% 0;
+      }
+
+      to {
+        background-position: 200% 0;
+      }
+    }
+
+    .card img.loaded+.shimmer {
+      display: none;
+    }
+
+    /* badge if multiple views */
+    .card-views-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 10px;
+      color: var(--muted);
+      padding: 3px 10px;
+      letter-spacing: 1px;
+      backdrop-filter: blur(6px);
+      transition: all 0.3s;
+    }
+
+    .card:hover .card-views-badge {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    /* SOLD / VENDIDA badge */
+    .card-sold-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--red);
+      border-radius: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+      padding: 4px 10px;
+      text-transform: uppercase;
+      z-index: 5;
+      animation: pulseSold 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseSold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,60,60,0.5); }
+      50%       { box-shadow: 0 0 0 8px rgba(255,60,60,0); }
+    }
+
+    /* Sold card overlay dimmed */
+    .card.sold img { filter: grayscale(60%) brightness(0.7); }
+    .card.sold:hover img { filter: grayscale(30%) brightness(0.85); }
+    .card.sold { cursor: default; }
+    .card.sold .view-cta { color: var(--red); }
+    .card.sold .card-label h3 { color: #bbb; }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .card:hover .overlay {
+      opacity: 1;
+    }
+
+    .card-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 16px 16px;
+      transform: translateY(10px);
+      opacity: 0;
+      transition: all 0.4s;
+    }
+
+    .card:hover .card-label {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .card-label h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .card-label .view-cta {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       MODAL OVERLAY
+    ============================================================ */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.93);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border-radius: var(--radius);
+      animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* ============================================================
+       CAROUSEL SIDE
+    ============================================================ */
+    .carousel {
+      position: relative;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.77, 0, 0.18, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border);
+      color: var(--white);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 50%;
+      font-size: 16px;
+      transition: all 0.25s;
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+
+    .carousel-btn:hover {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    .carousel-btn.prev-btn {
+      left: 12px;
+    }
+
+    .carousel-btn.next-btn {
+      right: 12px;
+    }
+
+    .carousel-btn:disabled {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .carousel-dot.active {
+      background: var(--accent);
+      width: 20px;
+      border-radius: 3px;
+    }
+
+    /* ============================================================
+       DETAILS SIDE
+    ============================================================ */
+    .details {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .details-eyebrow {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .details h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 3px;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .details-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 20px;
+    }
+
+    .details-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .meta-item label {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      font-size: 13px;
+      color: var(--white);
+      font-weight: 500;
+      text-transform: capitalize;
+    }
+
+    .size-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .size-chip {
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 3px;
+      color: var(--muted);
+    }
+
+    /* price display */
+    .price-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .price-tag.no-price {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    /* color swatch inline */
+    .color-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* sold banner inside modal */
+    .sold-banner {
+      background: rgba(255,60,60,0.12);
+      border: 1px solid rgba(255,60,60,0.3);
+      color: var(--red);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px;
+      border-radius: 3px;
+      margin-bottom: 16px;
+    }
+
+    /* ============================================================
+       DESCRIPTION AREA
+    ============================================================ */
+    .details-desc {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    /* ============================================================
+       SHARE SECTION
+    ============================================================ */
+    .share-section {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .share-title {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .share-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--white);
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .share-btn:hover {
+      background: var(--surface-3);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .share-btn.whatsapp:hover {
+      border-color: #25d366;
+      color: #25d366;
+    }
+
+    .share-btn.telegram:hover {
+      border-color: #0088cc;
+      color: #0088cc;
+    }
+
+    .share-btn.instagram:hover {
+      border-color: #e1306c;
+      color: #e1306c;
+    }
+
+    .share-btn.copy:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .share-btn.native:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .share-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .share-btn.native {
+      grid-column: 1 / -1;
+      justify-content: center;
+      background: var(--accent-dim);
+      border-color: rgba(232, 255, 0, 0.2);
+    }
+
+    .share-btn.native:hover {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    /* copy feedback */
+    .copy-feedback {
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-align: center;
+      margin-top: 8px;
+      height: 14px;
+      transition: opacity 0.3s;
+    }
+
+    /* ============================================================
+       CLOSE BUTTON
+    ============================================================ */
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 50%;
+      font-size: 14px;
+      z-index: 20;
+      transition: all 0.25s;
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-close:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* ============================================================
+       EMPTY STATE
+    ============================================================ */
+    .empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state .icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      header {
+        padding: 0 20px;
+      }
+
+      .hero {
+        height: 220px;
+      }
+
+      .filters-wrap {
+        padding: 12px 20px;
+      }
+
+      .group-header {
+        padding: 32px 20px 0;
+      }
+
+      .grid {
+        padding: 16px 20px 32px;
+        gap: 2px;
+      }
+
+      .modal-content {
+        grid-template-columns: 1fr;
+      }
+
+      .carousel {
+        height: 320px;
+      }
+
+      .details {
+        padding: 24px 20px;
+      }
+
+      .share-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-name .zenda {
+        font-size: 22px;
+      }
+
+      .header-badge {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================ -->
+  <!-- HEADER -->
+  <!-- ============================================================ -->
+  <header id="mainHeader">
+    <a href="#" class="logo-wrap" id="logoWrap">
+      <div class="logo-badge">
+        <img src="Images/logoZenda/LogoZenda.jpg" alt="Zenda Sportswear Logo" />
+      </div>
+      <div class="brand-name">
+        <span class="zenda">ZENDA</span>
+        <span class="tagline">Sportswear</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <span class="header-badge">ColecciÃ³n 2025</span>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- HERO -->
+  <!-- ============================================================ -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">CatÃ¡logo Oficial</p>
+      <h1 class="hero-title">VestÃ­ el Movimiento</h1>
+      <p class="hero-sub">Remeras importadas Â· Calidad premium Â· SelecciÃ³n exclusiva</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FILTERS -->
+  <!-- ============================================================ -->
+  <div class="filters-wrap" id="filtersWrap">
+    <span class="filters-label">Filtrar</span>
+
+    <select class="filter-pill" id="typeFilter">
+      <option value="">Todos los tipos</option>
+      <option value="remera">Remera</option>
+      <option value="buzo">Buzo</option>
+      <option value="campera">Campera</option>
+    </select>
+
+    <select class="filter-pill" id="colorFilter">
+      <option value="">Todos los colores</option>
+      <option value="Negro">Negro</option>
+      <option value="Blanco">Blanco</option>
+      <option value="Gris">Gris</option>
+      <option value="Azul">Azul</option>
+      <option value="Azul Marino">Azul Marino</option>
+      <option value="Celeste">Celeste</option>
+      <option value="Rojo">Rojo</option>
+      <option value="Bordo">Bordo</option>
+      <option value="Naranja">Naranja</option>
+      <option value="Amarillo">Amarillo</option>
+      <option value="Verde">Verde</option>
+      <option value="Rosa">Rosa</option>
+      <option value="MarrÃ³n">MarrÃ³n</option>
+    </select>
+
+    <select class="filter-pill" id="soldFilter">
+      <option value="">Disponibles y vendidas</option>
+      <option value="available">Solo disponibles</option>
+      <option value="sold">Solo vendidas</option>
+    </select>
+
+    <span class="results-count" id="resultsCount">
+      Mostrando <span id="countNum">0</span> productos
+    </span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PRODUCT SECTIONS (rendered by JS) -->
+  <!-- ============================================================ -->
+  <main id="catalogMain"></main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================================ -->
+  <footer>
+    <span class="footer-brand">ZENDA</span>
+    <span class="footer-copy">Â© 2025 Zenda Sportswear. Todos los derechos reservados.</span>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- MODAL -->
+  <!-- ============================================================ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <!-- Carousel -->
+      <div class="carousel" id="modalCarousel">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Anterior">&#8592;</button>
+        <button class="carousel-btn next-btn" id="nextBtn" aria-label="Siguiente">&#8594;</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+
+      <!-- Details -->
+      <div class="details" id="modalDetails">
+        <p class="details-eyebrow" id="modalEyebrow">REMERA</p>
+        <h2 id="modalTitle">Nombre del Producto</h2>
+        <div class="details-divider"></div>
+
+        <div class="details-meta" id="modalMeta"></div>
+
+        <p class="details-desc" id="modalDesc">
+          Remera importada de alta calidad. Material premium con diseÃ±o exclusivo. Perfecta para el dÃ­a a dÃ­a o el
+          deporte.
+        </p>
+
+        <!-- Share -->
+        <div class="share-section">
+          <p class="share-title">Compartir producto</p>
+          <div class="share-grid" id="shareGrid"></div>
+          <div class="copy-feedback" id="copyFeedback"></div>
+        </div>
+      </div>
+    </div>
+    <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">&#10005;</button>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT -->
+  <!-- ============================================================ -->
+  <script>
+    /* ============================================================
+       COLOR â†’ CSS HEX MAP (for the swatch dot in the modal)
+    ============================================================ */
+    const COLOR_HEX = {
+      "negro":        "#1a1a1a",
+      "blanco":       "#f0f0f0",
+      "gris":         "#8a8a8a",
+      "gris claro":   "#c8c8c8",
+      "azul":         "#2a5db0",
+      "azul marino":  "#1a2a5e",
+      "azul celeste":  "#4a90d9",
+      "celeste":      "#64b5f6",
+      "rojo":         "#d32f2f",
+      "bordo":        "#7b1c2e",
+      "naranja":      "#e65100",
+      "amarillo":     "#f9c920",
+      "verde":        "#2e7d32",
+      "verde militar": "#4a5e3a",
+      "rosa":         "#e91e8c",
+      "rosa fucsia":  "#e91e8c",
+      "marrÃ³n":       "#6d4c41",
+      "multicolor":   "linear-gradient(135deg,#e53935,#43a047,#1e88e5,#fb8c00)",
+      "negro / gris":     "#3a3a3a",
+      "negro / blanco":   "#555",
+      "rojo / azul":      "#c0392b",
+      "verde / amarillo": "#558b2f",
+      "bordo / negro / gris": "#7b1c2e",
+      "azul marino / blanco": "#1a2a5e",
+    };
+
+    function colorDot(colorStr) {
+      const key = colorStr.toLowerCase();
+      const val = COLOR_HEX[key] || "#555";
+      const bg = val.startsWith("linear") ? val : val;
+      return `<span class="color-dot" style="background:${bg};${val.startsWith("linear") ? "" : ""}"></span>`;
+    }
+
+    /* ============================================================
+       GROUP LABELS
+    ============================================================ */
+    const GROUP_LABELS = {
+      remera: "Remeras",
+      buzo:   "Buzos",
+      campera: "Camperas"
+    };
+    const GROUP_ORDER = ["remera", "buzo", "campera"];
+
+    /* ============================================================
+       CATALOG STATE
+    ============================================================ */
+    let allProducts = [];
+
+    /* ============================================================
+       OBSERVERS
+    ============================================================ */
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          cardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    const groupObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          groupObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    /* ============================================================
+       RENDER CATALOG
+    ============================================================ */
+    const catalogMain = document.getElementById("catalogMain");
+
+    function renderCatalog(list) {
+      catalogMain.innerHTML = "";
+      document.getElementById("countNum").textContent = list.length;
+
+      if (!list.length) {
+        catalogMain.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--muted)">
+          <div style="font-size:40px;margin-bottom:16px">ðŸ”</div>
+          <p style="font-size:14px;letter-spacing:1px">No se encontraron productos.</p>
+        </div>`;
+        return;
+      }
+
+      // Group by type, preserving GROUP_ORDER
+      const byType = {};
+      GROUP_ORDER.forEach(t => { byType[t] = []; });
+      list.forEach(p => {
+        if (!byType[p.type]) byType[p.type] = [];
+        byType[p.type].push(p);
+      });
+
+      GROUP_ORDER.forEach(type => {
+        const items = byType[type];
+        if (!items || !items.length) return;
+
+        // Section header
+        const header = document.createElement("div");
+        header.className = "group-header";
+        header.innerHTML = `
+          <h2>${GROUP_LABELS[type] || type.toUpperCase()}</h2>
+          <div class="group-line"></div>
+          <span class="group-count">${items.length} prendas</span>
+        `;
+        catalogMain.appendChild(header);
+        groupObserver.observe(header);
+
+        // Grid
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        items.forEach((product, idx) => {
+          const card = document.createElement("div");
+          card.className = "card" + (product.sold ? " sold" : "");
+          if (!product.sold) {
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+          }
+          card.setAttribute("aria-label", product.name + (product.sold ? " â€” Vendida" : ""));
+
+          const totalViews = product.images.length;
+          const soldBadge = product.sold
+            ? `<span class="card-sold-badge">Vendida</span>` : "";
+          const viewsBadge = totalViews > 1
+            ? `<span class="card-views-badge">${totalViews} FOTOS</span>` : "";
+          const ctaText = product.sold ? "No disponible" : "Ver detalles â†’";
+
+          card.innerHTML = `
+            <img src="${product.images[0]}" alt="${product.name}" loading="lazy" />
+            <div class="shimmer"></div>
+            <div class="overlay"></div>
+            ${soldBadge}
+            ${viewsBadge}
+            <div class="card-label">
+              <h3>${product.name.toUpperCase()}</h3>
+              <span class="view-cta">${ctaText}</span>
+            </div>
+          `;
+
+          const img = card.querySelector("img");
+          img.onload = () => img.classList.add("loaded");
+
+          if (!product.sold) {
+            card.onclick = () => openModal(product);
+            card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") openModal(product); };
+          }
+
+          grid.appendChild(card);
+          setTimeout(() => cardObserver.observe(card), idx * 35);
+        });
+
+        catalogMain.appendChild(grid);
+      });
+    }
+
+    /* ============================================================
+       FILTERS
+    ============================================================ */
+    function getFiltered() {
+      const type  = document.getElementById("typeFilter").value;
+      const color = document.getElementById("colorFilter").value;
+      const sold  = document.getElementById("soldFilter").value;
+
+      return allProducts.filter(p => {
+        if (type && p.type !== type) return false;
+        if (color && !p.color.toLowerCase().includes(color.toLowerCase())) return false;
+        if (sold === "available" && p.sold) return false;
+        if (sold === "sold" && !p.sold) return false;
+        return true;
+      });
+    }
+
+    ["typeFilter","colorFilter","soldFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => {
+        renderCatalog(getFiltered());
+      });
+    });
+
+    /* ============================================================
+       MODAL
+    ============================================================ */
+    let modalImages = [];
+    let modalIdx    = 0;
+
+    function openModal(product) {
+      modalImages = product.images;
+      modalIdx    = 0;
+      document.getElementById("modal").classList.add("active");
+      document.body.style.overflow = "hidden";
+
+      // Eyebrow & title
+      document.getElementById("modalEyebrow").textContent = (GROUP_LABELS[product.type] || product.type).toUpperCase();
+      document.getElementById("modalTitle").textContent   = product.name.toUpperCase();
+
+      // Sold banner
+      const soldBannerEl = document.getElementById("modalSoldBanner");
+      if (soldBannerEl) soldBannerEl.remove();
+      if (product.sold) {
+        const banner = document.createElement("div");
+        banner.id = "modalSoldBanner";
+        banner.className = "sold-banner";
+        banner.textContent = "â›” Esta prenda ya fue vendida";
+        document.getElementById("modalTitle").after(banner);
+      }
+
+      // Price
+      const priceEl = document.getElementById("modalPrice");
+      if (priceEl) priceEl.remove();
+      if (product.price) {
+        const p = document.createElement("div");
+        p.id = "modalPrice";
+        p.className = "price-tag";
+        p.innerHTML = `$${product.price}`;
+        document.getElementById("modalMeta").before(p);
+      } else {
+        const p = document.createElement("div");
+        p.id = "modalPrice";
+        p.className = "price-tag no-price";
+        p.textContent = "Consultar precio";
+        document.getElementById("modalMeta").before(p);
+      }
+
+      // Description
+      const garmentType = GROUP_LABELS[product.type] || product.type;
+      document.getElementById("modalDesc").textContent =
+        `${garmentType} importada de alta calidad. Material premium con diseÃ±o exclusivo. ${product.images.length > 1 ? "Incluye vistas adicionales." : ""} Disponible en mÃºltiples talles.`;
+
+      // Meta grid
+      document.getElementById("modalMeta").innerHTML = `
+        <div class="meta-item">
+          <label>Tipo</label>
+          <span>${garmentType}</span>
+        </div>
+        <div class="meta-item">
+          <label>Color</label>
+          <span>${colorDot(product.color)}${product.color}</span>
+        </div>
+        <div class="meta-item" style="grid-column:1/-1">
+          <label>Talles disponibles</label>
+          <div class="size-chips">
+            ${product.sizes.map(s => `<span class="size-chip">${s}</span>`).join("")}
+          </div>
+        </div>
+      `;
+
+      buildShare(product);
+      buildCarousel(product.images);
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modal").addEventListener("click", function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    /* ============================================================
+       CAROUSEL
+    ============================================================ */
+    function buildCarousel(images) {
+      const track = document.getElementById("carouselTrack");
+      const dots  = document.getElementById("carouselDots");
+      track.innerHTML = "";
+      dots.innerHTML  = "";
+
+      images.forEach((src, i) => {
+        const slide = document.createElement("div");
+        slide.className = "carousel-slide";
+        slide.innerHTML = `<img src="${src}" alt="Vista ${i + 1}" />`;
+        track.appendChild(slide);
+
+        const dot = document.createElement("div");
+        dot.className = "carousel-dot" + (i === 0 ? " active" : "");
+        dot.onclick = () => goToSlide(i);
+        dots.appendChild(dot);
+      });
+
+      goToSlide(0);
+      updateCarouselButtons(images.length);
+    }
+
+    function goToSlide(idx) {
+      modalIdx = idx;
+      document.getElementById("carouselTrack").style.transform = `translateX(-${idx * 100}%)`;
+      document.querySelectorAll(".carousel-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === idx);
+      });
+      updateCarouselButtons(modalImages.length);
+    }
+
+    function updateCarouselButtons(total) {
+      document.getElementById("prevBtn").disabled = modalIdx === 0;
+      document.getElementById("nextBtn").disabled = modalIdx === total - 1;
+    }
+
+    document.getElementById("prevBtn").onclick = () => { if (modalIdx > 0) goToSlide(modalIdx - 1); };
+    document.getElementById("nextBtn").onclick = () => { if (modalIdx < modalImages.length - 1) goToSlide(modalIdx + 1); };
+
+    // Swipe
+    let touchStartX = 0;
+    document.getElementById("modalCarousel").addEventListener("touchstart", e => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    document.getElementById("modalCarousel").addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) {
+        if (dx < 0 && modalIdx < modalImages.length - 1) goToSlide(modalIdx + 1);
+        if (dx > 0 && modalIdx > 0) goToSlide(modalIdx - 1);
+      }
+    });
+
+    /* ============================================================
+       SHARE
+    ============================================================ */
+    function buildShare(product) {
+      const shareGrid = document.getElementById("shareGrid");
+      shareGrid.innerHTML = "";
+      document.getElementById("copyFeedback").textContent = "";
+
+      const pageUrl     = window.location.href.split("?")[0];
+      const text        = `Â¡MirÃ¡ esta prenda en Zenda Sportswear! ${product.name} â€” Color: ${product.color}`;
+      const encodedText = encodeURIComponent(text);
+      const encodedUrl  = encodeURIComponent(pageUrl);
+      const canNative   = !!navigator.share;
+
+      const BUTTONS = [
+        {
+          cls: "share-btn whatsapp",
+          href: `https://wa.me/?text=${encodedText}%20${encodedUrl}`,
+          svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`,
+          label: "WhatsApp"
+        },
+        {
+          cls: "share-btn telegram",
+          href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
+          svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`,
+          label: "Telegram"
+        },
+        {
+          cls: "share-btn instagram",
+          href: null,
+          action: () => copyToClipboard(`${text}\n${pageUrl}`, "Â¡Texto copiado para Instagram!"),
+          svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>`,
+          label: "Instagram (copiar)"
+        },
+        {
+          cls: "share-btn copy",
+          href: null,
+          action: () => copyToClipboard(pageUrl, "Â¡Enlace copiado!"),
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`,
+          label: "Copiar enlace"
+        },
+      ];
+
+      BUTTONS.forEach(btn => {
+        const el = document.createElement(btn.href ? "a" : "button");
+        el.className = btn.cls;
+        el.innerHTML = `${btn.svg}<span>${btn.label}</span>`;
+        if (btn.href) { el.href = btn.href; el.target = "_blank"; el.rel = "noopener noreferrer"; }
+        else if (btn.action) { el.onclick = btn.action; }
+        shareGrid.appendChild(el);
+      });
+
+      if (canNative) {
+        const nb = document.createElement("button");
+        nb.className = "share-btn native";
+        nb.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>MÃ¡s opciones para compartir</span>`;
+        nb.onclick = async () => {
+          try { await navigator.share({ title: `Zenda â€“ ${product.name}`, text, url: pageUrl }); }
+          catch(e) { /* cancelled */ }
+        };
+        shareGrid.appendChild(nb);
+      }
+    }
+
+    function copyToClipboard(text, feedback) {
+      navigator.clipboard.writeText(text).then(() => {
+        const el = document.getElementById("copyFeedback");
+        el.textContent = feedback;
+        el.style.opacity = "1";
+        setTimeout(() => { el.style.opacity = "0"; el.textContent = ""; }, 2500);
+      });
+    }
+
+    /* ============================================================
+       HEADER SCROLL EFFECT
+    ============================================================ */
+    window.addEventListener("scroll", () => {
+      document.getElementById("mainHeader").classList.toggle("scrolled", window.scrollY > 10);
+    }, { passive: true });
+
+    /* ============================================================
+       BOOTSTRAP â€” LOAD FROM catalog_db.json
+    ============================================================ */
+    async function loadCatalog() {
+      try {
+        const res  = await fetch("catalog_db.json?v=" + Date.now());
+        const data = await res.json();
+        allProducts = data.products;
+      } catch(e) {
+        console.error("No se pudo cargar catalog_db.json:", e);
+        allProducts = [];
+      }
+      renderCatalog(getFiltered());
+    }
+
+    loadCatalog();
+  </script>
+
+</body>
+
+</html>
