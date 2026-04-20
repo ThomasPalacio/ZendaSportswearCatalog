@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zenda Sportswear â€” CatÃ¡logo Oficial</title>
+  <title>Zenda Sportswear — Catálogo Oficial</title>
   <meta name="description"
-    content="CatÃ¡logo oficial de Zenda Sportswear. Remeras, buzos y camperas de primera calidad. DescubrÃ­ nuestra colecciÃ³n deportiva." />
+    content="Catálogo oficial de Zenda Sportswear. Remeras, buzos y camperas de primera calidad. Descubrí nuestra colección deportiva." />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
@@ -22,7 +22,7 @@
       --white: #f5f5f5;
       --muted: #888;
       --accent: #e8ff00;
-      /* Electric yellow â€” energy */
+      /* Electric yellow — energy */
       --accent-dim: rgba(232, 255, 0, 0.12);
       --accent-glow: rgba(232, 255, 0, 0.35);
       --red: #ff3c3c;
@@ -50,6 +50,7 @@
       background: var(--black);
       color: var(--white);
       overflow-x: hidden;
+      -webkit-touch-callout: none;
     }
 
     ::selection {
@@ -400,6 +401,9 @@
       object-fit: cover;
       transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       display: block;
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
     }
 
     .card:hover img {
@@ -594,6 +598,9 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
     }
 
     .carousel-btn {
@@ -1030,7 +1037,6 @@
       </div>
     </a>
     <div class="header-right">
-      <span class="header-badge">ColecciÃ³n 2025</span>
     </div>
   </header>
 
@@ -1039,9 +1045,9 @@
   <!-- ============================================================ -->
   <section class="hero">
     <div class="hero-content">
-      <p class="hero-eyebrow">CatÃ¡logo Oficial</p>
-      <h1 class="hero-title">VestÃ­ el Movimiento</h1>
-      <p class="hero-sub">Remeras importadas Â· Calidad premium Â· SelecciÃ³n exclusiva</p>
+      <p class="hero-eyebrow">Catálogo Oficial</p>
+      <h1 class="hero-title">Vestí el Movimiento</h1>
+      <p class="hero-sub">Remeras importadas · Calidad premium · Selección exclusiva</p>
     </div>
   </section>
 
@@ -1060,19 +1066,10 @@
 
     <select class="filter-pill" id="colorFilter">
       <option value="">Todos los colores</option>
-      <option value="Negro">Negro</option>
-      <option value="Blanco">Blanco</option>
-      <option value="Gris">Gris</option>
-      <option value="Azul">Azul</option>
-      <option value="Azul Marino">Azul Marino</option>
-      <option value="Celeste">Celeste</option>
-      <option value="Rojo">Rojo</option>
-      <option value="Bordo">Bordo</option>
-      <option value="Naranja">Naranja</option>
-      <option value="Amarillo">Amarillo</option>
-      <option value="Verde">Verde</option>
-      <option value="Rosa">Rosa</option>
-      <option value="MarrÃ³n">MarrÃ³n</option>
+    </select>
+
+    <select class="filter-pill" id="sizeFilter">
+      <option value="">Todos los talles</option>
     </select>
 
     <select class="filter-pill" id="soldFilter">
@@ -1096,7 +1093,7 @@
   <!-- ============================================================ -->
   <footer>
     <span class="footer-brand">ZENDA</span>
-    <span class="footer-copy">Â© 2025 Zenda Sportswear. Todos los derechos reservados.</span>
+    <span class="footer-copy">© 2025 Zenda Sportswear. Todos los derechos reservados.</span>
   </footer>
 
   <!-- ============================================================ -->
@@ -1121,7 +1118,7 @@
         <div class="details-meta" id="modalMeta"></div>
 
         <p class="details-desc" id="modalDesc">
-          Remera importada de alta calidad. Material premium con diseÃ±o exclusivo. Perfecta para el dÃ­a a dÃ­a o el
+          Remera importada de alta calidad. Material premium con diseño exclusivo. Perfecta para el día a día o el
           deporte.
         </p>
 
@@ -1160,7 +1157,7 @@
       "verde militar": "#4a5e3a",
       "rosa":         "#e91e8c",
       "rosa fucsia":  "#e91e8c",
-      "marrÃ³n":       "#6d4c41",
+      "marrón":       "#6d4c41",
       "multicolor":   "linear-gradient(135deg,#e53935,#43a047,#1e88e5,#fb8c00)",
       "negro / gris":     "#3a3a3a",
       "negro / blanco":   "#555",
@@ -1264,14 +1261,14 @@
             card.setAttribute("role", "button");
             card.setAttribute("tabindex", "0");
           }
-          card.setAttribute("aria-label", product.name + (product.sold ? " â€” Vendida" : ""));
+          card.setAttribute("aria-label", product.name + (product.sold ? " — Vendida" : ""));
 
           const totalViews = product.images.length;
           const soldBadge = product.sold
             ? `<span class="card-sold-badge">Vendida</span>` : "";
           const viewsBadge = totalViews > 1
             ? `<span class="card-views-badge">${totalViews} FOTOS</span>` : "";
-          const ctaText = product.sold ? "No disponible" : "Ver detalles â†’";
+          const ctaText = product.sold ? "No disponible" : "Ver detalles →";
 
           card.innerHTML = `
             <img src="${product.images[0]}" alt="${product.name}" loading="lazy" />
@@ -1304,21 +1301,51 @@
     /* ============================================================
        FILTERS
     ============================================================ */
+    function populateDynamicFilters() {
+      const colorSelect = document.getElementById("colorFilter");
+      const sizeSelect = document.getElementById("sizeFilter");
+      
+      const colors = new Set();
+      const sizes = new Set();
+      
+      allProducts.forEach(p => {
+        if(p.color) colors.add(p.color);
+        if(p.sizes && Array.isArray(p.sizes)) p.sizes.forEach(s => sizes.add(s));
+      });
+      
+      Array.from(colors).sort().forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        colorSelect.appendChild(opt);
+      });
+      
+      const sizeOrder = { "XS": 1, "S": 2, "M": 3, "L": 4, "XL": 5, "XXL": 6, "XXXL": 7 };
+      Array.from(sizes).sort((a,b) => (sizeOrder[a]||99) - (sizeOrder[b]||99)).forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        sizeSelect.appendChild(opt);
+      });
+    }
+
     function getFiltered() {
       const type  = document.getElementById("typeFilter").value;
       const color = document.getElementById("colorFilter").value;
+      const size  = document.getElementById("sizeFilter").value;
       const sold  = document.getElementById("soldFilter").value;
 
       return allProducts.filter(p => {
         if (type && p.type !== type) return false;
-        if (color && !p.color.toLowerCase().includes(color.toLowerCase())) return false;
+        if (color && p.color !== color) return false;
+        if (size && (!p.sizes || !p.sizes.includes(size))) return false;
         if (sold === "available" && p.sold) return false;
         if (sold === "sold" && !p.sold) return false;
         return true;
       });
     }
 
-    ["typeFilter","colorFilter","soldFilter"].forEach(id => {
+    ["typeFilter","colorFilter","sizeFilter","soldFilter"].forEach(id => {
       document.getElementById(id).addEventListener("change", () => {
         renderCatalog(getFiltered());
       });
@@ -1371,7 +1398,7 @@
       // Description
       const garmentType = GROUP_LABELS[product.type] || product.type;
       document.getElementById("modalDesc").textContent =
-        `${garmentType} importada de alta calidad. Material premium con diseÃ±o exclusivo. ${product.images.length > 1 ? "Incluye vistas adicionales." : ""} Disponible en mÃºltiples talles.`;
+        `${garmentType} importada de alta calidad. Material premium con diseño exclusivo. ${product.images.length > 1 ? "Incluye vistas adicionales." : ""} Disponible en múltiples talles.`;
 
       // Meta grid
       document.getElementById("modalMeta").innerHTML = `
@@ -1470,7 +1497,7 @@
       document.getElementById("copyFeedback").textContent = "";
 
       const pageUrl     = window.location.href.split("?")[0];
-      const text        = `Â¡MirÃ¡ esta prenda en Zenda Sportswear! ${product.name} â€” Color: ${product.color}`;
+      const text        = `¡Mirá esta prenda en Zenda Sportswear! ${product.name} — Color: ${product.color}`;
       const encodedText = encodeURIComponent(text);
       const encodedUrl  = encodeURIComponent(pageUrl);
       const canNative   = !!navigator.share;
@@ -1491,14 +1518,14 @@
         {
           cls: "share-btn instagram",
           href: null,
-          action: () => copyToClipboard(`${text}\n${pageUrl}`, "Â¡Texto copiado para Instagram!"),
+          action: () => copyToClipboard(`${text}\n${pageUrl}`, "¡Texto copiado para Instagram!"),
           svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>`,
           label: "Instagram (copiar)"
         },
         {
           cls: "share-btn copy",
           href: null,
-          action: () => copyToClipboard(pageUrl, "Â¡Enlace copiado!"),
+          action: () => copyToClipboard(pageUrl, "¡Enlace copiado!"),
           svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`,
           label: "Copiar enlace"
         },
@@ -1516,9 +1543,9 @@
       if (canNative) {
         const nb = document.createElement("button");
         nb.className = "share-btn native";
-        nb.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>MÃ¡s opciones para compartir</span>`;
+        nb.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>Más opciones para compartir</span>`;
         nb.onclick = async () => {
-          try { await navigator.share({ title: `Zenda â€“ ${product.name}`, text, url: pageUrl }); }
+          try { await navigator.share({ title: `Zenda – ${product.name}`, text, url: pageUrl }); }
           catch(e) { /* cancelled */ }
         };
         shareGrid.appendChild(nb);
@@ -1542,21 +1569,47 @@
     }, { passive: true });
 
     /* ============================================================
-       BOOTSTRAP â€” LOAD FROM catalog_db.json
+       BOOTSTRAP — LOAD FROM catalog_db.json
     ============================================================ */
     async function loadCatalog() {
       try {
         const res  = await fetch("catalog_db.json?v=" + Date.now());
         const data = await res.json();
-        allProducts = data.products;
+        
+        if (data.sources && Array.isArray(data.sources)) {
+          allProducts = [];
+          for (const source of data.sources) {
+            try {
+              const resSource = await fetch(source + "?v=" + Date.now());
+              const dataSource = await resSource.json();
+              if (dataSource.products) {
+                allProducts = allProducts.concat(dataSource.products);
+              }
+            } catch(err) {
+              console.error("Error al cargar " + source + ":", err);
+            }
+          }
+        } else if (data.products) {
+          allProducts = data.products;
+        } else {
+          allProducts = [];
+        }
       } catch(e) {
         console.error("No se pudo cargar catalog_db.json:", e);
         allProducts = [];
       }
+      populateDynamicFilters();
       renderCatalog(getFiltered());
     }
 
     loadCatalog();
+    
+    // Bloquear click derecho (anti-robo de imagenes)
+    document.addEventListener("contextmenu", function(e) {
+      if (e.target.tagName === "IMG" || e.target.closest(".card") || e.target.closest(".carousel")) {
+        e.preventDefault();
+      }
+    });
   </script>
 
 </body>

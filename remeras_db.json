@@ -1,0 +1,977 @@
+{
+  "_readme": "MINI-BASE DE DATOS DE ZendaCatalog. Editá este archivo para actualizar precios, talles y estado. El sitio web lo lee automáticamente. SOLD: si 'sold' es true, la card muestra el badge VENDIDA.",
+  "products": [
+    {
+      "id": "TVA_Outage_bfn",
+      "name": "Remera TVA Outage BFN",
+      "type": "remera",
+      "color": "Verde Militar",
+      "sizes": [
+        "L"
+      ],
+      "price": "13200",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/BFNFrente.png",
+        "Images/Catalogo/Remeras/BFNDorso.png"
+      ]
+    },
+    {
+      "id": "Old_Navy_christmas",
+      "name": "Remera Christmas Old Navy",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "price": "12999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/ChristmasFrente.png"
+      ]
+    },
+    {
+      "id": "Essential_csg",
+      "name": "Remera Essential CSG",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "price": "12999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/CSGFrente.png"
+      ]
+    },
+    {
+      "id": "gildan_marron",
+      "name": "Gildan Essentials Marrón",
+      "type": "remera",
+      "color": "Marrón",
+      "sizes": [
+        "S"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/GildanMarron.jpg"
+      ]
+    },
+    {
+      "id": "lee_rayada_verde",
+      "name": "Remera Lee Sportswear Rayas Verdes",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": [
+        "XXL"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteLee (1).png",
+        "Images/Catalogo/Remeras/RemeraFrenteLee.png"
+      ]
+    },
+    {
+      "id": "negra_tek_gear",
+      "name": "Essential Negra Tek Gear ",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "M"
+      ],
+      "price": "13999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/NegraTekGearFrente.png"
+      ]
+    },
+    {
+      "id": "nike_tee_drifit_gris",
+      "name": "nike tee drifit gris",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "M"
+      ],
+      "price": "20999",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteNikeVendida.png"
+      ]
+    },
+    {
+      "id": "oregon",
+      "name": "Remera 91 League Heritage Oregon",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": [
+        "XL"
+      ],
+      "price": "20900",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/Oregon.jpg"
+      ]
+    },
+    {
+      "id": "original",
+      "name": "Remera Original Urban man",
+      "type": "remera",
+      "color": "Blanco / Negro / Verde",
+      "sizes": [
+        "M"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraUrbanManOriginal.png",
+        "Images/Catalogo/Remeras/RemeraUrbanManOriginalLogo.png"
+      ]
+    },
+    {
+      "id": "owl",
+      "name": "Remera OWL Roja",
+      "type": "remera",
+      "color": "Rojo",
+      "sizes": [
+        "L"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/OWLFrente.png"
+      ]
+    },
+    {
+      "id": "peak_geek",
+      "name": "Remera Dist Rict Sportswear Peak Geek",
+      "type": "remera",
+      "color": "Naranja",
+      "sizes": [
+        "L"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrentePeakGeek.png"
+      ]
+    },
+    {
+      "id": "Xersion_essential_Azul",
+      "name": "Xersion Essential Azul",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "M"
+      ],
+      "price": "12999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraXersionAzul.png"
+      ]
+    },
+    {
+      "id": "essential_polo_gris",
+      "name": "Essential Polo Gris",
+      "type": "remera",
+      "color": "Gris Oscuro",
+      "sizes": [
+        "XL"
+      ],
+      "price": "14999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrentePolo.png"
+      ]
+    },
+    {
+      "id": "penfield_sports_verde",
+      "name": "Penfield ED Sports Verde",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": [
+        "L"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/PenfieldEdSportsVerde.png"
+      ]
+    },
+    {
+      "id": "remera_1989",
+      "name": "Classic Circle Clothing 1989 T.S.",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "XL"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrente1989.png"
+      ]
+    },
+    {
+      "id": "remera_j_crew",
+      "name": "J. Crew Bait & Tackle",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Remera J CREW Bait & TackleVendida.jpg"
+      ]
+    },
+    {
+      "id": "big_win",
+      "name": "Remera Gildan Sportswear NFL Baltimore Ravens",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "XL"
+      ],
+      "price": "12999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteBigWin.png"
+      ]
+    },
+    {
+      "id": "twenty_matchbox",
+      "name": "Twenty Matchbox",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/TwentyMatchboxFrnete.png"
+      ]
+    },
+    {
+      "id": "tekgear_verde_petroleo",
+      "name": "Tekgear Pro Dri-FIT Essential",
+      "type": "remera",
+      "color": "Verde Petróleo",
+      "sizes": [
+        "L"
+      ],
+      "price": "15900",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/Remera Tekgear Pro Essential.Etiqueta.jpg",
+        "Images/Catalogo/Remeras/Remera Tekgear Pro Essential.png"
+      ]
+    },
+    {
+      "id": "port_company_rochester",
+      "name": "Port & Company Rochester Humble Champions",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "S"
+      ],
+      "price": "13999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteRochesterChampions.png"
+      ]
+    },
+    {
+      "id": "port_company_super_bowl",
+      "name": "Port & Company Super Bowl Edition",
+      "type": "remera",
+      "color": "Rojo",
+      "sizes": [
+        "XL"
+      ],
+      "price": "14999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteSuperBowl.png"
+      ]
+    },
+    {
+      "id": "vineyard_vines_performance",
+      "name": "Vineyard Vines Performance Training",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "L"
+      ],
+      "price": "13999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Remera Vineyard vines Performance Training.png",
+        "Images/Catalogo/Remeras/Remera Vineyard vines Performance Trainingdorso.png",
+        "Images/Catalogo/Remeras/Remera Vineyard vines Performance Trainingmanga.jpg",
+        "Images/Catalogo/Remeras/Remera Vineyard vines Performance Traininglogo.png"
+      ]
+    },
+    {
+      "id": "helium_san_diego",
+      "name": "Helium Marathon Series San Diego",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "S"
+      ],
+      "price": "9999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/SanDiego.png",
+        "Images/Catalogo/Remeras/Remera Helium Sportswear Marathon Series San DiegoDorso.jpg"
+      ]
+    },
+    {
+      "id": "boston_red_sox_amarilla",
+      "name": "Boston Red Sox Class Of 24",
+      "type": "remera",
+      "color": "Amarillo",
+      "sizes": [
+        "L"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteBoston.png",
+        "Images/Catalogo/Remeras/RemeraDorsoBoston.png",
+        "Images/Catalogo/Remeras/RemeraDorsoBoston.jpg"
+      ]
+    },
+    {
+      "id": "boston_red_sox_local_103",
+      "name": "Boston Red Sox Ibew Local 103",
+      "type": "remera",
+      "color": "Amarillo",
+      "sizes": [
+        "L"
+      ],
+      "price": "13999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/FrenteRedsoxLocal.png",
+        "Images/Catalogo/Remeras/RedSoxNewLocalDorso.png"
+      ]
+    },
+    {
+      "id": "ibahs_training",
+      "name": "IBAHS Training Natanael",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "XL"
+      ],
+      "price": "9999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/IBAHSFrente.png",
+        "Images/Catalogo/Remeras/Remera IBAHS Sportswear TrainingDorso.jpg"
+      ]
+    },
+    {
+      "id": "new_balance_performance",
+      "name": "New Balance Performance Training",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "S"
+      ],
+      "price": "15999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/nb.jpg"
+      ]
+    },
+    {
+      "id": "port_company_olympics_denver",
+      "name": "Port & Company Olympics Denver Edition",
+      "type": "remera",
+      "color": "Amarillo",
+      "sizes": [
+        "L"
+      ],
+      "price": "13999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteOlympics.png"
+      ]
+    },
+    {
+      "id": "nike_trail_running_verde",
+      "name": "Nike Trail Running Dri Fit",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": [
+        "S"
+      ],
+      "price": "16999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/nikeTrail.png",
+        "Images/Catalogo/Remeras/nikeTrail.jpg"
+      ]
+    },
+    {
+      "id": "lee_yankees_mlb",
+      "name": "Lee MLB New York Yankees",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "L"
+      ],
+      "price": "25900",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/ImagenFrenteYankees.png"
+      ]
+    },
+    {
+      "id": "a4_road_race_fall",
+      "name": "A4 Performance Road Race Fall",
+      "type": "remera",
+      "color": "Naranja",
+      "sizes": [
+        "M"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Falls.jpg",
+        "Images/Catalogo/Remeras/FallsDorso.png",
+        "Images/Catalogo/Remeras/fallsEtiqueta.jpg"
+      ]
+    },
+    {
+      "id": "mizuno_volleyball",
+      "name": "Mizuno Volleyball MGA",
+      "type": "remera",
+      "color": "Rojo",
+      "sizes": [
+        "S"
+      ],
+      "price": "9999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/MgaMizuno.png",
+        "Images/Catalogo/Remeras/MgaMizunoLogo.png"
+      ]
+    },
+    {
+      "id": "american_apparel_rko25",
+      "name": "American Apparel RKO 2025",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "XXL"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteRKO2025.png"
+      ]
+    },
+    {
+      "id": "nike_sf_giants",
+      "name": "Nike MLB San Francisco Giants",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "L"
+      ],
+      "price": "14999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Nike G Baseball.png"
+      ]
+    },
+    {
+      "id": "nike_hawkeye_dri_fit",
+      "name": "Nike Pro Dri-FIT Hawkeye Nation",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "S"
+      ],
+      "price": "14999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraHawkeyeNation.jpg"
+      ]
+    },
+    {
+      "id": "under_armour_carmel",
+      "name": "Under Armour Girls Soccer",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "XL"
+      ],
+      "price": "12999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/UnderArmour.jpg",
+        "Images/Catalogo/Remeras/UnderArmourDorso.jpg"
+      ]
+    },
+    {
+      "id": "decathlon_kalenji",
+      "name": "Decathlon Kalenji Performance",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "L"
+      ],
+      "price": "12999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/kalenji.jpg"
+      ]
+    },
+    {
+      "id": "anvil_puerto_rico_verde",
+      "name": "Anvil Puerto Rico",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": [
+        "XL"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Puertorico.jpg",
+        "Images/Catalogo/Remeras/PuertoricoEtiqueta.jpg"
+      ]
+    },
+    {
+      "id": "gildan_eden_valley_rojo",
+      "name": "Gildan Eden Valley Track & Field",
+      "type": "remera",
+      "color": "Rojo",
+      "sizes": [
+        "M"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteEdenValley.png"
+      ]
+    },
+    {
+      "id": "port_company_mga_volleyball",
+      "name": "Port & Company MGA Volleyball",
+      "type": "remera",
+      "color": "Rojo",
+      "sizes": [
+        "S"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/MgaDorso.png",
+        "Images/Catalogo/Remeras/MgaFrenteLogo.png",
+        "Images/Catalogo/Remeras/RemeraFrenteMGAPortCompany.png"
+      ]
+    },
+    {
+      "id": "port_company_hanover_soccer",
+      "name": "Port & Company Hanover Soccer",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "XL"
+      ],
+      "price": "12999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/HanoverSoccer.jpg",
+        "Images/Catalogo/Camperas/HanoverSoccerDorso.jpg"
+      ]
+    },
+    {
+      "id": "champions_massachusetts_maritime",
+      "name": "Champions Massachusetts Maritime Academy",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "XXL"
+      ],
+      "price": "23900",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/MassachusettsVendida.jpg"
+      ]
+    },
+    {
+      "id": "port_company_penfield_gris",
+      "name": "Port & Company Penfield Sports Gris",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "L"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrentePenfieldSportsGris.png"
+      ]
+    },
+    {
+      "id": "port_company_penfield_salmon",
+      "name": "Port & Company Penfield Sports Salmón",
+      "type": "remera",
+      "color": "Salmón",
+      "sizes": [
+        "L"
+      ],
+      "price": "12900",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/PenfieldSalmon.jpg"
+      ]
+    },
+    {
+      "id": "walmart_winners_train",
+      "name": "Walmart Sportswear Winners Train Béisbol",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "M"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteWinnersTrain.png"
+      ]
+    },
+    {
+      "id": "nfl_buccaneers_performance",
+      "name": "NFL Tampa Bay Buccaneers Performance",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "S"
+      ],
+      "price": "15999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/BuccaneersNFL.jpg"
+      ]
+    },
+    {
+      "id": "nfl_chicago_bears_azul",
+      "name": "NFL Chicago Bears",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": [
+        "L"
+      ],
+      "price": "24900",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteBearsVendida.png",
+        "Images/Catalogo/Remeras/RemeraDorsoBearsVendida.png"
+      ]
+    },
+    {
+      "id": "Baseball_is_dead_NE",
+      "name": "New Era Baseball is Dead",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "XL"
+      ],
+      "price": "14999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/BaseballIsDeadFrente.png",
+        "Images/Catalogo/Remeras/BaseballIsDeadLogo.png",
+        "Images/Catalogo/Remeras/BaseballIsDeadManga.png"
+      ]
+    },
+    {
+      "id": "bones_coffe_company",
+      "name": "Bones Coffe Company",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "XXL"
+      ],
+      "price": "12999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteCoffeCompany.png",
+        "Images/Catalogo/Remeras/BonesCoffeCompanyDorso.png"
+      ]
+    },
+    {
+      "id": "next_level_apparel_verde",
+      "name": "Next Level Apparel University W Track",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": [
+        "M"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemerauniversityWtrack.png",
+        "Images/Catalogo/Remeras/RemerauniversityWtrackDorsoHenryFord.png"
+      ]
+    },
+    {
+      "id": "marvel_spiderman",
+      "name": "Marvel Spider-Man Edition",
+      "type": "remera",
+      "color": "Rojo",
+      "sizes": [
+        "XL"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Spiderman.png"
+      ]
+    },
+    {
+      "id": "vibes_minimalista",
+      "name": "Essential VIBES LA",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "XL"
+      ],
+      "price": "13900",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/Remera VIBES LA Minimalista.jpg",
+        "Images/Catalogo/Remeras/Remera VIBES LA MinimalistaDorso.jpg"
+      ]
+    },
+    {
+      "id": "dom_make_your_own",
+      "name": "DOM Make Your Own Luck",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "M"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Remera DOM Make Your Own Luck.jpg",
+        "Images/Catalogo/Remeras/Remera DOM Make Your Own Lucklogo.jpg"
+      ]
+    },
+    {
+      "id": "new_spirit_lamb_flag",
+      "name": "New Spirit - The Lamb and Flag",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "XL"
+      ],
+      "price": "12900",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/LambFrenteVendida.png"
+      ]
+    },
+    {
+      "id": "hurley_premium",
+      "name": "Hurley Premium Sportswear",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "XXL"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteHurley.png"
+      ]
+    },
+    {
+      "id": "urban_man_rayas_negro",
+      "name": "Urban Man Rayas Limited",
+      "type": "remera",
+      "color": "Negro / Blanco",
+      "sizes": [
+        "M"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteLimited (1).png",
+        "Images/Catalogo/Remeras/RemeraFrenteLimited.png"
+      ]
+    },
+    {
+      "id": "delta_pro_alaska",
+      "name": "Delta Pro Weight Alaska",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "L"
+      ],
+      "price": "15200",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/Alaska.png"
+      ]
+    },
+    {
+      "id": "hollister_rojo_collection",
+      "name": "Hollister Collection Rojo",
+      "type": "remera",
+      "color": "Rojo",
+      "sizes": [
+        "L"
+      ],
+      "price": "20900",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteHollisterVendida.png"
+      ]
+    },
+    {
+      "id": "shein_rayas_verticales",
+      "name": "Remera Shein Rayas Verticales",
+      "type": "remera",
+      "color": "Negro / Blanco",
+      "sizes": [
+        "L"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteShein.png"
+      ]
+    },
+    {
+      "id": "old_navy_essential_negra",
+      "name": "Old Navy Essential Negra",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "S"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraFrenteOldNavy.png"
+      ]
+    },
+    {
+      "id": "ridgecut_rosa_mujer",
+      "name": "RIDGECUT Performance Rosa",
+      "type": "remera",
+      "color": "Rosa",
+      "sizes": [
+        "XL"
+      ],
+      "price": "15999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RidgeoutRosa.png"
+      ]
+    },
+    {
+      "id": "jerzees_verde_basic",
+      "name": "Jerzees Verde Básica",
+      "type": "remera",
+      "color": "Verde",
+      "sizes": [
+        "M"
+      ],
+      "price": "12999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/JerzeesVerde.png"
+      ]
+    },
+    {
+      "id": "gildan_negra_basic",
+      "name": "Gildan Essential Negra",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "XL"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Remera Gildan Essentials Negra.jpg"
+      ]
+    },
+    {
+      "id": "old_navy_marron_cuello_v",
+      "name": "Old Navy Marrón Cuello V",
+      "type": "remera",
+      "color": "Marrón",
+      "sizes": [
+        "L"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/OldNavyMarron.png"
+      ]
+    },
+    {
+      "id": "st_johns_bay_bolsillo",
+      "name": "St. John's Bay Bolsillo",
+      "type": "remera",
+      "color": "Gris",
+      "sizes": [
+        "XL"
+      ],
+      "price": "9999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Remera St. John's bay con bolsillo delantero.jpg",
+        "Images/Catalogo/Remeras/St johns bay.jpg"
+      ]
+    },
+    {
+      "id": "athletic_negra_bolsillo",
+      "name": "Athletic Negra con Bolsillo",
+      "type": "remera",
+      "color": "Negro",
+      "sizes": [
+        "L"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Remera Athletic Negra.jpg"
+      ]
+    },
+    {
+      "id": "eddie_bauer_azul",
+      "name": "Eddie Bauer Essential Azul",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "XXL"
+      ],
+      "price": "11999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/Remera Essential Eddie Bauer.jpg"
+      ]
+    }
+  ]
+}

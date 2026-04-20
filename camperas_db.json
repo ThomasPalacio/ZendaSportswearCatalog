@@ -1,0 +1,75 @@
+{
+  "_readme": "MINI-BASE DE DATOS DE ZendaCatalog. Editá este archivo para actualizar precios, talles y estado. El sitio web lo lee automáticamente. SOLD: si 'sold' es true, la card muestra el badge VENDIDA.",
+  "products": [
+    {
+      "id": "buzo_negro_x2",
+      "name": "Campera Negro X2",
+      "type": "campera",
+      "color": "Negro / Gris",
+      "sizes": [
+        "XL"
+      ],
+      "price": "26999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Camperas/CamperaX2.jpg"
+      ]
+    },
+    {
+      "id": "campera_bordo_x2",
+      "name": "Campera Bordo X2 Hombre",
+      "type": "campera",
+      "color": "Bordo / Negro / Gris",
+      "sizes": [
+        "XXL"
+      ],
+      "price": "24999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Camperas/CamperaBordoX2Hombre.png"
+      ]
+    },
+    {
+      "id": "campera_champions_negra",
+      "name": "Campera Champions",
+      "type": "campera",
+      "color": "Negro",
+      "sizes": [
+        "L"
+      ],
+      "price": "29999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Camperas/CamperaChampionsNegraHombre.png"
+      ]
+    },
+    {
+      "id": "campera_nike_mujer_gris",
+      "name": "Campera Nike Mujer",
+      "type": "campera",
+      "color": "Gris",
+      "sizes": [
+        "XL"
+      ],
+      "price": "27999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Camperas/CamperaNikeMujerGris.png"
+      ]
+    },
+    {
+      "id": "campera_puma_verde",
+      "name": "Campera Puma Mujer Push",
+      "type": "campera",
+      "color": "Verde",
+      "sizes": [
+        "M"
+      ],
+      "price": "28999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Camperas/CamperaPumaMujerPushVerde.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "_readme": "MINI-BASE DE DATOS DE ZendaCatalog. Editá este archivo para actualizar precios, talles y estado. El sitio web lo lee automáticamente. SOLD: si 'sold' es true, la card muestra el badge VENDIDA.",
+  "products": [
+    {
+      "id": "buzo_celeste_billingsley",
+      "name": "Buzo Celeste Billingsley",
+      "type": "buzo",
+      "color": "Celeste",
+      "sizes": [
+        "XL"
+      ],
+      "price": "25999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoCelesteBillingsley.png"
+      ]
+    },
+    {
+      "id": "buzo_jerzees_gris",
+      "name": "Buzo Jerzees Flashover",
+      "type": "buzo",
+      "color": "Gris / Negro",
+      "sizes": [
+        "XXL"
+      ],
+      "price": "24999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/buzoJerzeesGris.png"
+      ]
+    },
+    {
+      "id": "buzo_Hanes_gris",
+      "name": "Buzo Hanes EcoSmart Gris",
+      "type": "buzo",
+      "color": "Gris",
+      "sizes": [
+        "L"
+      ],
+      "price": "24999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/buzoHanesEcoSmart.png"
+      ]
+    },
+    {
+      "id": "buzo_rosa_style_co",
+      "name": "Buzo Rosa Style & Co",
+      "type": "buzo",
+      "color": "Rosa Fucsia",
+      "sizes": [
+        "L"
+      ],
+      "price": "23999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoRosaStyle&CoRosa.png"
+      ]
+    },
+    {
+      "id": "buzo_rvca_gris",
+      "name": "Buzo RVCA Gris Hombre",
+      "type": "buzo",
+      "color": "Gris",
+      "sizes": [
+        "M"
+      ],
+      "price": "26999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoRVCAGrisHombre.png"
+      ]
+    },
+    {
+      "id": "buzo_shelby_whippets",
+      "name": "Buzo Shelby Whippets",
+      "type": "buzo",
+      "color": "Negro",
+      "sizes": [
+        "XXL"
+      ],
+      "price": "26999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoShelbyWhippetsNegroHombre.png"
+      ]
+    },
+    {
+      "id": "buzo_time_tru_arcoiris",
+      "name": "Buzo Time & Tru Arco Iris",
+      "type": "buzo",
+      "color": "Multicolor",
+      "sizes": [
+        "M"
+      ],
+      "price": "23999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoTime&TruArcoIris.png"
+      ]
+    },
+    {
+      "id": "buzo_verde_time_tru",
+      "name": "Buzo Verde Time & Tru",
+      "type": "buzo",
+      "color": "Verde",
+      "sizes": [
+        "L"
+      ],
+      "price": "23999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoVerdeTime&Tru.png"
+      ]
+    }
+  ]
+}
