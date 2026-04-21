@@ -1273,8 +1273,22 @@
       });
 
       GROUP_ORDER.forEach(type => {
-        const items = byType[type];
+        let items = byType[type];
         if (!items || !items.length) return;
+
+        // Smart Marketing Sort: FOMO Strategy
+        // Interleave 3 disponibles, 1 vendido
+        const avail = items.filter(p => !p.sold);
+        const solds = items.filter(p => p.sold);
+        const sortedItems = [];
+        let a = 0, s = 0;
+        while(a < avail.length || s < solds.length) {
+          if(a < avail.length) sortedItems.push(avail[a++]);
+          if(a < avail.length) sortedItems.push(avail[a++]);
+          if(a < avail.length) sortedItems.push(avail[a++]);
+          if(s < solds.length) sortedItems.push(solds[s++]);
+        }
+        items = sortedItems.filter(Boolean);
 
         // Section header
         const header = document.createElement("div");
@@ -1338,6 +1352,15 @@
     /* ============================================================
        FILTERS
     ============================================================ */
+    const BASE_COLORS = ["Negro", "Blanco", "Gris", "Azul", "Celeste", "Rojo", "Bordo", "Rosa", "Verde", "Amarillo", "Naranja", "Marrón", "Beige", "Crudo"];
+    
+    function getBaseColors(colorStr) {
+      const str = colorStr.toLowerCase();
+      const found = BASE_COLORS.filter(b => str.includes(b.toLowerCase()));
+      // Si el color no empareja con ningún base, lo devolvemos tal cual para no romper otros colores exóticos.
+      return found.length ? found : [colorStr];
+    }
+
     function populateDynamicFilters() {
       const colorSelect = document.getElementById("colorFilter");
       const sizeSelect = document.getElementById("sizeFilter");
@@ -1347,7 +1370,7 @@
       
       allProducts.forEach(p => {
         if(p.color) {
-          p.color.split(/\s*\/\s*/).forEach(c => colors.add(c.trim()));
+          getBaseColors(p.color).forEach(c => colors.add(c.trim()));
         }
         if(p.sizes && Array.isArray(p.sizes)) p.sizes.forEach(s => sizes.add(s));
       });
@@ -1376,7 +1399,12 @@
 
       return allProducts.filter(p => {
         if (type && p.type !== type) return false;
-        if (color && !p.color.toLowerCase().includes(color.toLowerCase())) return false;
+        
+        if (color) {
+          const productBases = getBaseColors(p.color).map(c => c.toLowerCase());
+          if (!productBases.includes(color.toLowerCase())) return false;
+        }
+
         if (size && (!p.sizes || !p.sizes.includes(size))) return false;
         if (sold === "available" && p.sold) return false;
         if (sold === "sold" && !p.sold) return false;
@@ -1637,6 +1665,14 @@
         console.error("No se pudo cargar catalog_db.json:", e);
         allProducts = [];
       }
+      
+      // Deduplicate products by ID
+      const uniqueMap = new Map();
+      allProducts.forEach(p => {
+        if (!uniqueMap.has(p.id)) uniqueMap.set(p.id, p);
+      });
+      allProducts = Array.from(uniqueMap.values());
+
       populateDynamicFilters();
       renderCatalog(getFiltered());
     }
