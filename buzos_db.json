@@ -37,7 +37,7 @@
       "sizes": [
         "L"
       ],
-      "price": "24999",
+      "price": "26999",
       "sold": false,
       "images": [
         "Images/Catalogo/Buzos/buzoHanesEcoSmart.png"
@@ -47,11 +47,11 @@
       "id": "buzo_rosa_style_co",
       "name": "Buzo Rosa Style & Co",
       "type": "buzo",
-      "color": "Rosa Fucsia",
+      "color": "Rosa",
       "sizes": [
         "L"
       ],
-      "price": "23999",
+      "price": "24999",
       "sold": false,
       "images": [
         "Images/Catalogo/Buzos/BuzoRosaStyle&CoRosa.png"
@@ -65,7 +65,7 @@
       "sizes": [
         "M"
       ],
-      "price": "26999",
+      "price": "27999",
       "sold": false,
       "images": [
         "Images/Catalogo/Buzos/BuzoRVCAGrisHombre.png"
@@ -79,7 +79,7 @@
       "sizes": [
         "XXL"
       ],
-      "price": "26999",
+      "price": "27999",
       "sold": false,
       "images": [
         "Images/Catalogo/Buzos/BuzoShelbyWhippetsNegroHombre.png"
@@ -93,7 +93,7 @@
       "sizes": [
         "M"
       ],
-      "price": "23999",
+      "price": "24999",
       "sold": false,
       "images": [
         "Images/Catalogo/Buzos/BuzoTime&TruArcoIris.png"
@@ -107,7 +107,7 @@
       "sizes": [
         "L"
       ],
-      "price": "23999",
+      "price": "24999",
       "sold": false,
       "images": [
         "Images/Catalogo/Buzos/BuzoVerdeTime&Tru.png"

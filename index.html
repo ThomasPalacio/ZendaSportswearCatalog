@@ -4,9 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zenda Sportswear — Catálogo Oficial</title>
-  <meta name="description"
-    content="Catálogo oficial de Zenda Sportswear. Remeras, buzos y camperas de primera calidad. Descubrí nuestra colección deportiva." />
+  <title>Zenda Sportswear | Remeras, Buzos y Camperas Importadas</title>
+  <meta name="description" content="Catálogo oficial de Zenda Sportswear. Ropa deportiva importada premium. Envíos gratis a todo el país por Andreani superando los $33.000. ¡Descubrí tu estilo!" />
+  <meta name="keywords" content="ropa deportiva, remeras importadas, buzos, camperas, sportswear, Zenda, prendas premium, moda urbana, envios gratis andreani" />
+  <meta property="og:title" content="Zenda Sportswear | Catálogo Oficial" />
+  <meta property="og:description" content="Calidad premium. Envíos gratis a sucursal Andreani en compras mayores a $33.000." />
+  <meta property="og:type" content="website" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
@@ -28,6 +31,7 @@
       --red: #ff3c3c;
       --radius: 4px;
       --header-h: 72px;
+      --promo-h: 36px;
     }
 
     /* ============================================================
@@ -79,7 +83,7 @@
     ============================================================ */
     header {
       position: fixed;
-      top: 0;
+      top: var(--promo-h);
       left: 0;
       right: 0;
       height: var(--header-h);
@@ -171,10 +175,36 @@
     }
 
     /* ============================================================
+       PROMO BAR
+    ============================================================ */
+    .promo-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--promo-h);
+      background: var(--accent);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      z-index: 1000;
+      text-transform: uppercase;
+      box-shadow: 0 1px 15px rgba(232, 255, 0, 0.2);
+    }
+
+    .promo-bar strong {
+      font-weight: 800;
+    }
+
+    /* ============================================================
        HERO BANNER
     ============================================================ */
     .hero {
-      margin-top: var(--header-h);
+      margin-top: calc(var(--header-h) + var(--promo-h));
       height: 320px;
       background:
         linear-gradient(135deg, rgba(232, 255, 0, 0.04) 0%, transparent 60%),
@@ -263,7 +293,7 @@
     ============================================================ */
     .filters-wrap {
       position: sticky;
-      top: var(--header-h);
+      top: calc(var(--header-h) + var(--promo-h));
       z-index: 800;
       background: rgba(17, 17, 20, 0.95);
       backdrop-filter: blur(16px);
@@ -325,7 +355,7 @@
        SECTION GROUP HEADERS
     ============================================================ */
     .group-header {
-      padding: 48px 48px 0;
+      padding: 80px 48px 24px;
       display: flex;
       align-items: center;
       gap: 20px;
@@ -1024,6 +1054,13 @@
 <body>
 
   <!-- ============================================================ -->
+  <!-- PROMO BAR -->
+  <!-- ============================================================ -->
+  <div class="promo-bar">
+    <span>⚡ Envíos a todo el país | <strong>¡GRATIS a sucursal Andreani</strong> en compras desde $33.000!</span>
+  </div>
+
+  <!-- ============================================================ -->
   <!-- HEADER -->
   <!-- ============================================================ -->
   <header id="mainHeader">
@@ -1182,7 +1219,7 @@
       buzo:   "Buzos",
       campera: "Camperas"
     };
-    const GROUP_ORDER = ["remera", "buzo", "campera"];
+    const GROUP_ORDER = ["buzo", "campera", "remera"];
 
     /* ============================================================
        CATALOG STATE
@@ -1309,7 +1346,9 @@
       const sizes = new Set();
       
       allProducts.forEach(p => {
-        if(p.color) colors.add(p.color);
+        if(p.color) {
+          p.color.split(/\s*\/\s*/).forEach(c => colors.add(c.trim()));
+        }
         if(p.sizes && Array.isArray(p.sizes)) p.sizes.forEach(s => sizes.add(s));
       });
       
@@ -1337,7 +1376,7 @@
 
       return allProducts.filter(p => {
         if (type && p.type !== type) return false;
-        if (color && p.color !== color) return false;
+        if (color && !p.color.toLowerCase().includes(color.toLowerCase())) return false;
         if (size && (!p.sizes || !p.sizes.includes(size))) return false;
         if (sold === "available" && p.sold) return false;
         if (sold === "sold" && !p.sold) return false;

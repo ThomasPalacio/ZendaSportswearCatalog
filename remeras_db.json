@@ -249,7 +249,7 @@
       "id": "twenty_matchbox",
       "name": "Twenty Matchbox",
       "type": "remera",
-      "color": "Gris",
+      "color": "Marrón",
       "sizes": [
         "M",
         "L"
@@ -355,7 +355,7 @@
       "id": "boston_red_sox_local_103",
       "name": "Boston Red Sox Ibew Local 103",
       "type": "remera",
-      "color": "Amarillo",
+      "color": "Rojo",
       "sizes": [
         "L"
       ],
@@ -530,7 +530,7 @@
       "id": "decathlon_kalenji",
       "name": "Decathlon Kalenji Performance",
       "type": "remera",
-      "color": "Gris",
+      "color": "Gris / Negro",
       "sizes": [
         "L"
       ],
@@ -637,7 +637,7 @@
         "L"
       ],
       "price": "12900",
-      "sold": true,
+      "sold": false,
       "images": [
         "Images/Catalogo/Remeras/PenfieldSalmon.jpg"
       ]
@@ -735,7 +735,7 @@
       "id": "marvel_spiderman",
       "name": "Marvel Spider-Man Edition",
       "type": "remera",
-      "color": "Rojo",
+      "color": "Salmón",
       "sizes": [
         "XL"
       ],
