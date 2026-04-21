@@ -9,6 +9,6 @@ echo.
 echo Abriendo tu navegador...
 echo.
 
-start http://localhost:3000/zenda_sportswear_catalog_single_page.html
+start http://localhost:3000/
 
 npx serve -l 3000 .
