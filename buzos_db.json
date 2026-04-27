@@ -52,7 +52,7 @@
         "L"
       ],
       "price": "24999",
-      "sold": false,
+      "sold": true,
       "images": [
         "Images/Catalogo/Buzos/BuzoRosaStyle&CoRosa.png"
       ]
