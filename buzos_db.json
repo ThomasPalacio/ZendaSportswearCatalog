@@ -94,7 +94,7 @@
         "M"
       ],
       "price": "24999",
-      "sold": false,
+      "sold": true,
       "images": [
         "Images/Catalogo/Buzos/BuzoTime&TruArcoIris.png"
       ]
