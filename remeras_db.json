@@ -22,7 +22,6 @@
       "type": "remera",
       "color": "Gris",
       "sizes": [
-        "M",
         "L"
       ],
       "price": "12999",
@@ -37,8 +36,7 @@
       "type": "remera",
       "color": "Negro",
       "sizes": [
-        "M",
-        "L"
+        "M"
       ],
       "price": "12999",
       "sold": false,
@@ -222,8 +220,7 @@
       "type": "remera",
       "color": "Verde",
       "sizes": [
-        "M",
-        "L"
+        "M"
       ],
       "price": "10999",
       "sold": false,
@@ -251,7 +248,6 @@
       "type": "remera",
       "color": "Marrón",
       "sizes": [
-        "M",
         "L"
       ],
       "price": "11999",
