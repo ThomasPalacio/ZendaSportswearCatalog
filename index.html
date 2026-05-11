@@ -1458,6 +1458,464 @@
         grid-column: 1 / -1;
       }
     }
+
+    /* ============================================================
+       HOT SALE PROMO BAR
+    ============================================================ */
+    .promo-bar.hot-sale {
+      background: linear-gradient(90deg, #cc0000, #ff1a1a, #ff4444, #ff1a1a, #cc0000);
+      background-size: 300% 100%;
+      animation: hotSaleBanner 4s ease-in-out infinite;
+      box-shadow: 0 2px 20px rgba(255, 26, 26, 0.5);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+    @keyframes hotSaleBanner {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .promo-bar.hot-sale .hs-fire { animation: firePulse 1s ease-in-out infinite alternate; display: inline-block; }
+    @keyframes firePulse { from { transform: scale(1); } to { transform: scale(1.25); } }
+
+    /* ============================================================
+       DISCOUNT BADGE ON CARDS
+    ============================================================ */
+    .card-discount-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, #ff1a1a, #cc0000);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 3px;
+      letter-spacing: 1px;
+      z-index: 5;
+      text-transform: uppercase;
+      box-shadow: 0 2px 10px rgba(255,26,26,0.4);
+      animation: discountPulse 2s ease-in-out infinite;
+    }
+    @keyframes discountPulse {
+      0%, 100% { box-shadow: 0 2px 10px rgba(255,26,26,0.4); }
+      50% { box-shadow: 0 2px 20px rgba(255,26,26,0.7); }
+    }
+
+    /* Card price on hover */
+    .card-price-wrap { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .card-price-original { text-decoration: line-through; color: #888; font-size: 11px; font-family: 'Inter', sans-serif; }
+    .card-price-sale { color: #ff3c3c; font-size: 13px; font-weight: 700; font-family: 'Inter', sans-serif; }
+    .card-price-normal { color: var(--accent); font-size: 13px; font-weight: 600; font-family: 'Inter', sans-serif; }
+
+    /* ============================================================
+       MODAL PRICE - DISCOUNT STYLES
+    ============================================================ */
+    .price-original {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-size: 18px;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+    }
+    .price-sale {
+      color: #ff3c3c;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      letter-spacing: 2px;
+    }
+    .price-discount-label {
+      background: rgba(255, 26, 26, 0.15);
+      color: #ff3c3c;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      letter-spacing: 1px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ============================================================
+       ADD TO CART BUTTON
+    ============================================================ */
+    .add-to-cart-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 16px;
+    }
+    .add-to-cart-btn:hover {
+      background: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(232, 255, 0, 0.3);
+    }
+    .add-to-cart-btn svg { width: 20px; height: 20px; }
+    .add-to-cart-btn:disabled {
+      background: var(--surface-3);
+      color: var(--muted);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ============================================================
+       CART BUTTON IN HEADER
+    ============================================================ */
+    .cart-header-btn {
+      position: relative;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--white);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s;
+    }
+    .cart-header-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cart-header-btn svg { width: 18px; height: 18px; }
+    .cart-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: var(--red);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      font-family: 'Inter', sans-serif;
+    }
+    .cart-badge.show { display: flex; }
+
+    /* ============================================================
+       CART DRAWER
+    ============================================================ */
+    .cart-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 1050;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .cart-drawer {
+      position: fixed; top: 0; right: 0;
+      width: 400px; max-width: 100vw; height: 100vh;
+      background: rgba(17,17,20,0.97);
+      backdrop-filter: blur(20px);
+      border-left: 1px solid var(--border);
+      z-index: 1100;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: flex; flex-direction: column;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .cart-drawer-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-drawer-header h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px; letter-spacing: 3px;
+    }
+    .cart-close-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--white); width: 32px; height: 32px;
+      border-radius: 50%; cursor: pointer; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .cart-close-btn:hover { background: var(--red); border-color: var(--red); }
+
+    .cart-items-wrap {
+      flex: 1; overflow-y: auto; padding: 16px 24px;
+    }
+    .cart-empty {
+      text-align: center; padding: 60px 20px; color: var(--muted);
+    }
+    .cart-empty svg { margin-bottom: 16px; opacity: 0.4; }
+    .cart-empty p { font-size: 14px; margin-bottom: 4px; }
+    .cart-empty span { font-size: 12px; color: #555; }
+
+    .cart-item {
+      display: flex; gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeInUp 0.3s ease;
+    }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .cart-item-img {
+      width: 64px; height: 80px; border-radius: 3px;
+      object-fit: cover; flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .cart-item-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .cart-item-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px; letter-spacing: 1px; color: var(--white);
+    }
+    .cart-item-detail { font-size: 11px; color: var(--muted); }
+    .cart-item-price { font-size: 13px; font-weight: 600; color: var(--accent); margin-top: auto; }
+    .cart-item-price .ci-original { text-decoration: line-through; color: var(--muted); font-weight: 400; margin-right: 6px; font-size: 11px; }
+    .cart-item-remove {
+      background: transparent; border: none; color: var(--muted);
+      cursor: pointer; font-size: 18px; padding: 4px; align-self: flex-start;
+      transition: color 0.2s;
+    }
+    .cart-item-remove:hover { color: var(--red); }
+
+    .cart-footer {
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .cart-summary-row {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--muted); margin-bottom: 6px;
+    }
+    .cart-summary-row.discount { color: #ff3c3c; }
+    .cart-summary-row.total {
+      font-size: 18px; color: var(--white);
+      font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px;
+      margin-top: 8px; padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .cart-summary-row.total span:last-child { color: var(--accent); }
+    .cart-checkout-btn {
+      width: 100%; margin-top: 12px; padding: 14px;
+      background: var(--accent); color: #000; border: none;
+      border-radius: var(--radius);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 3px;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .cart-checkout-btn:hover { background: #fff; transform: translateY(-1px); }
+    .cart-checkout-btn:disabled { background: var(--surface-3); color: var(--muted); cursor: not-allowed; transform: none; }
+
+    /* ============================================================
+       CHECKOUT OVERLAY
+    ============================================================ */
+    .checkout-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1200;
+      display: none; align-items: flex-start; justify-content: center;
+      overflow-y: auto; padding: 40px 20px;
+      backdrop-filter: blur(10px);
+    }
+    .checkout-overlay.active { display: flex; }
+    .checkout-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-width: 600px; width: 100%;
+      animation: modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      overflow: hidden;
+    }
+    .checkout-header {
+      padding: 24px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .checkout-header h2 {
+      font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px;
+    }
+    .checkout-security {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 10px; color: #4caf50; letter-spacing: 1px;
+    }
+    .checkout-security svg { width: 14px; height: 14px; }
+    .checkout-section {
+      padding: 20px 24px; border-bottom: 1px solid var(--border);
+    }
+    .checkout-section-title {
+      font-family: 'Bebas Neue', sans-serif; font-size: 16px;
+      letter-spacing: 2px; color: var(--white); margin-bottom: 14px;
+    }
+    .checkout-item {
+      display: flex; gap: 10px; padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .checkout-item img {
+      width: 48px; height: 60px; object-fit: cover;
+      border-radius: 3px; border: 1px solid var(--border);
+    }
+    .checkout-item-info { flex: 1; }
+    .checkout-item-name { font-size: 13px; font-weight: 500; }
+    .checkout-item-meta { font-size: 11px; color: var(--muted); }
+    .checkout-item-price { font-size: 13px; color: var(--accent); font-weight: 600; align-self: center; }
+    .checkout-totals { margin-top: 12px; }
+    .checkout-totals .cart-summary-row { margin-bottom: 4px; }
+
+    /* Checkout form */
+    .checkout-form-group { margin-bottom: 14px; }
+    .checkout-form-group label {
+      display: block; font-size: 9px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    }
+    .checkout-form-group input {
+      width: 100%; padding: 12px 14px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    .checkout-form-group input:focus { outline: none; border-color: var(--accent); }
+    .checkout-form-group input::placeholder { color: #555; }
+
+    /* Payment methods */
+    .payment-method {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 10px; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .payment-method:hover { border-color: rgba(255,255,255,0.2); }
+    .payment-method.selected { border-color: var(--accent); background: var(--accent-dim); }
+    .payment-method-header { display: flex; align-items: center; gap: 10px; }
+    .payment-method-radio {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid var(--muted); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .payment-method.selected .payment-method-radio {
+      border-color: var(--accent);
+    }
+    .payment-method.selected .payment-method-radio::after {
+      content: ''; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--accent);
+    }
+    .payment-method-name { font-size: 14px; font-weight: 500; }
+    .payment-method-icons { display: flex; gap: 6px; margin-left: auto; }
+    .payment-method-icons img, .payment-method-icons svg { height: 20px; }
+    .payment-method-body {
+      display: none; margin-top: 14px; padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); line-height: 1.7;
+    }
+    .payment-method.selected .payment-method-body { display: block; }
+
+    .cbu-display {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 10px 0; font-family: monospace; font-size: 14px; color: var(--white);
+    }
+    .cbu-copy-btn {
+      background: var(--accent); color: #000; border: none;
+      padding: 6px 12px; border-radius: 3px; cursor: pointer;
+      font-size: 11px; font-weight: 600; letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .cbu-copy-btn:hover { background: #fff; }
+
+    /* Email checkbox */
+    .checkout-checkbox {
+      display: flex; align-items: center; gap: 10px;
+      cursor: pointer; font-size: 13px; color: var(--white);
+      padding: 10px 0;
+    }
+    .checkout-checkbox input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Security trust badges */
+    .security-badges {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; padding: 16px 0;
+    }
+    .security-badge {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(76,175,80,0.08); border: 1px solid rgba(76,175,80,0.2);
+      border-radius: 20px; padding: 6px 12px;
+      font-size: 10px; color: #4caf50; letter-spacing: 0.5px;
+    }
+    .security-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Confirm order button */
+    .checkout-confirm-btn {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      color: #fff; border: none; border-radius: var(--radius);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px; letter-spacing: 3px;
+      cursor: pointer; transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .checkout-confirm-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(76,175,80,0.4); }
+    .checkout-confirm-btn:disabled { background: var(--surface-3); color: var(--muted); cursor: not-allowed; transform: none; box-shadow: none; }
+    .checkout-confirm-btn svg { width: 20px; height: 20px; }
+
+    /* Success screen */
+    .checkout-success {
+      text-align: center; padding: 60px 24px;
+    }
+    .checkout-success .success-icon {
+      width: 80px; height: 80px; margin: 0 auto 20px;
+      background: rgba(76,175,80,0.15); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      animation: successPop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes successPop { from { transform: scale(0); } to { transform: scale(1); } }
+    .checkout-success .success-icon svg { width: 40px; height: 40px; color: #4caf50; }
+    .checkout-success h2 {
+      font-family: 'Bebas Neue', sans-serif; font-size: 32px;
+      letter-spacing: 3px; margin-bottom: 12px;
+    }
+    .checkout-success p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 8px; }
+    .checkout-success .success-email { color: var(--accent); font-weight: 600; }
+
+    /* Cart notification toast */
+    .cart-toast {
+      position: fixed; top: calc(var(--header-h) + var(--promo-h) + 12px);
+      right: 20px; background: var(--accent); color: #000;
+      padding: 12px 20px; border-radius: var(--radius);
+      font-size: 13px; font-weight: 600; z-index: 1200;
+      transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.34,1.2,0.64,1);
+      box-shadow: 0 4px 20px rgba(232,255,0,0.3);
+    }
+    .cart-toast.show { transform: translateX(0); }
+
+    /* ============================================================
+       CHECKOUT RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      .cart-drawer { width: 100vw; }
+      .checkout-overlay { padding: 0; }
+      .checkout-container { border-radius: 0; min-height: 100vh; }
+      .checkout-header { padding: 16px; }
+      .checkout-section { padding: 16px; }
+      .cbu-display { font-size: 11px; flex-direction: column; gap: 8px; text-align: center; }
+      .security-badges { gap: 6px; }
+      .security-badge { font-size: 9px; padding: 4px 8px; }
+      .cart-header-btn { width: 36px; height: 36px; }
+      .cart-header-btn svg { width: 16px; height: 16px; }
+      .card-discount-badge { font-size: 8px; padding: 3px 7px; top: 8px; left: 8px; }
+    }
   </style>
 </head>
 
@@ -1466,8 +1924,8 @@
   <!-- ============================================================ -->
   <!-- PROMO BAR -->
   <!-- ============================================================ -->
-  <div class="promo-bar">
-    <span>⚡ Envíos a todo el país | <strong>¡GRATIS a sucursal Andreani</strong> en compras desde $33.000!</span>
+  <div class="promo-bar" id="promoBar">
+    <span id="promoText">⚡ Envíos a todo el país | <strong>¡GRATIS a sucursal Andreani</strong> en compras desde $33.000!</span>
   </div>
 
   <!-- ============================================================ -->
@@ -1484,6 +1942,10 @@
       </div>
     </a>
     <div class="header-right">
+      <button class="cart-header-btn" id="cartHeaderBtn" onclick="openCartDrawer()" aria-label="Carrito de compras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
     </div>
   </header>
 
@@ -1604,6 +2066,34 @@
   </div>
 
   <!-- ============================================================ -->
+  <!-- CART DRAWER -->
+  <!-- ============================================================ -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>🛒 MI CARRITO</h3>
+      <button class="cart-close-btn" onclick="closeCartDrawer()" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-items-wrap" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-summary-row" id="cartSubtotalRow"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="cart-summary-row discount" id="cartDiscountRow" style="display:none"><span>Descuento HOT SALE -30%</span><span id="cartDiscountAmt">-$0</span></div>
+      <div class="cart-summary-row total"><span>TOTAL</span><span id="cartTotal">$0</span></div>
+      <button class="cart-checkout-btn" id="cartCheckoutBtn" onclick="openCheckout()" disabled>IR AL CHECKOUT</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CHECKOUT OVERLAY -->
+  <!-- ============================================================ -->
+  <div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-container" id="checkoutContainer"></div>
+  </div>
+
+  <!-- CART TOAST -->
+  <div class="cart-toast" id="cartToast"></div>
+
+  <!-- ============================================================ -->
   <!-- JAVASCRIPT -->
   <!-- ============================================================ -->
   <script>
@@ -1658,6 +2148,9 @@
        CATALOG STATE
     ============================================================ */
     let allProducts = [];
+    let isHotSale = false;
+    const HOT_SALE_DISCOUNT = 0.30;
+    let cart = JSON.parse(localStorage.getItem('zendaCart') || '[]');
 
     /* ============================================================
        OBSERVERS
@@ -1750,9 +2243,17 @@
           const totalViews = product.images.length;
           const soldBadge = product.sold
             ? `<span class="card-sold-badge">Vendida</span>` : "";
+          const discountBadge = (!product.sold && product.salePrice)
+            ? `<span class="card-discount-badge">-30%</span>` : "";
           const viewsBadge = totalViews > 1
             ? `<span class="card-views-badge">${totalViews} FOTOS</span>` : "";
           const ctaText = product.sold ? "No disponible" : "Ver detalles →";
+          let priceHTML = '';
+          if (!product.sold && product.salePrice) {
+            priceHTML = `<div class="card-price-wrap"><span class="card-price-original">$${Number(product.price).toLocaleString('es-AR')}</span><span class="card-price-sale">$${Number(product.salePrice).toLocaleString('es-AR')}</span></div>`;
+          } else if (!product.sold && product.price) {
+            priceHTML = `<span class="card-price-normal">$${Number(product.price).toLocaleString('es-AR')}</span>`;
+          }
 
           card.innerHTML = `
             <img src="${product.images[0]}" alt="${product.name}" loading="lazy" />
@@ -1766,9 +2267,11 @@
             </div>
             <div class="overlay"></div>
             ${soldBadge}
+            ${discountBadge}
             ${viewsBadge}
             <div class="card-label">
               <h3>${product.name.toUpperCase()}</h3>
+              ${priceHTML}
               <span class="view-cta">${ctaText}</span>
             </div>
           `;
@@ -1899,11 +2402,18 @@
       // Price
       const priceEl = document.getElementById("modalPrice");
       if (priceEl) priceEl.remove();
+      const oldCartBtn = document.getElementById("modalAddToCart");
+      if (oldCartBtn) oldCartBtn.remove();
+
       if (product.price) {
         const p = document.createElement("div");
         p.id = "modalPrice";
         p.className = "price-tag";
-        p.innerHTML = `$${product.price}`;
+        if (product.salePrice && !product.sold) {
+          p.innerHTML = `<span class="price-original">$${Number(product.price).toLocaleString('es-AR')}</span> <span class="price-sale">$${Number(product.salePrice).toLocaleString('es-AR')}</span> <span class="price-discount-label">-30% OFF</span>`;
+        } else {
+          p.innerHTML = `$${Number(product.price).toLocaleString('es-AR')}`;
+        }
         document.getElementById("modalMeta").before(p);
       } else {
         const p = document.createElement("div");
@@ -1911,6 +2421,22 @@
         p.className = "price-tag no-price";
         p.textContent = "Consultar precio";
         document.getElementById("modalMeta").before(p);
+      }
+
+      // Add to cart button
+      if (!product.sold) {
+        const inCart = cart.find(i => i.id === product.id);
+        const cartBtn = document.createElement("button");
+        cartBtn.id = "modalAddToCart";
+        cartBtn.className = "add-to-cart-btn";
+        if (inCart) {
+          cartBtn.innerHTML = `✓ YA ESTÁ EN TU CARRITO`;
+          cartBtn.disabled = true;
+        } else {
+          cartBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> AGREGAR AL CARRITO`;
+          cartBtn.onclick = () => addToCart(product);
+        }
+        document.getElementById("modalMeta").before(cartBtn);
       }
 
       // Description
@@ -2124,8 +2650,10 @@
       });
       allProducts = Array.from(uniqueMap.values());
 
+      processHotSale();
       populateDynamicFilters();
       renderCatalog(getFiltered());
+      updateCartBadge();
     }
 
     loadCatalog();
@@ -2136,6 +2664,316 @@
         e.preventDefault();
       }
     });
+
+    /* ============================================================
+       HOT SALE LOGIC
+    ============================================================ */
+    function processHotSale() {
+      const now = new Date();
+      const start = new Date(2026, 4, 11, 0, 0, 0);
+      const end = new Date(2026, 4, 15, 23, 59, 59);
+      isHotSale = (now >= start && now <= end);
+
+      if (isHotSale) {
+        const bar = document.getElementById('promoBar');
+        bar.classList.add('hot-sale');
+        document.getElementById('promoText').innerHTML = '<span class="hs-fire">🔥</span> HOT SALE | 11–15 MAYO | <strong>¡30% OFF EN TODO EL CATÁLOGO!</strong> <span class="hs-fire">🔥</span>';
+        allProducts.forEach(p => {
+          if (!p.sold && !p.discount && p.price) {
+            p.salePrice = Math.round(parseInt(p.price) * (1 - HOT_SALE_DISCOUNT)).toString();
+          }
+        });
+      }
+    }
+
+    /* ============================================================
+       CART SYSTEM
+    ============================================================ */
+    function saveCart() {
+      localStorage.setItem('zendaCart', JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      if (!badge) return;
+      badge.textContent = cart.length;
+      badge.classList.toggle('show', cart.length > 0);
+    }
+
+    function showCartToast(msg) {
+      const t = document.getElementById('cartToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function addToCart(product) {
+      if (cart.find(i => i.id === product.id)) {
+        showCartToast('Este producto ya está en tu carrito');
+        return;
+      }
+      cart.push({
+        id: product.id, name: product.name, type: product.type,
+        color: product.color, sizes: product.sizes,
+        price: product.price, salePrice: product.salePrice || null,
+        image: product.images[0]
+      });
+      saveCart();
+      showCartToast('¡Producto agregado al carrito!');
+      closeModal();
+      openCartDrawer();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      renderCartDrawer();
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cartItems');
+      const checkoutBtn = document.getElementById('cartCheckoutBtn');
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="cart-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p>Tu carrito está vacío</p><span>¡Explorá el catálogo y encontrá tu prenda!</span></div>`;
+        checkoutBtn.disabled = true;
+        updateCartTotals(0, 0, 0);
+        return;
+      }
+      checkoutBtn.disabled = false;
+      let subtotal = 0, totalDiscount = 0, finalTotal = 0;
+      container.innerHTML = cart.map(item => {
+        const origPrice = parseInt(item.price) || 0;
+        const saleP = item.salePrice ? parseInt(item.salePrice) : origPrice;
+        subtotal += origPrice;
+        totalDiscount += (origPrice - saleP);
+        finalTotal += saleP;
+        const priceHtml = item.salePrice
+          ? `<span class="ci-original">$${origPrice.toLocaleString('es-AR')}</span>$${saleP.toLocaleString('es-AR')}`
+          : `$${origPrice.toLocaleString('es-AR')}`;
+        return `<div class="cart-item"><img class="cart-item-img" src="${item.image}" alt="${item.name}"/><div class="cart-item-info"><span class="cart-item-name">${item.name}</span><span class="cart-item-detail">${item.color} · ${item.sizes.join(', ')}</span><span class="cart-item-price">${priceHtml}</span></div><button class="cart-item-remove" onclick="removeFromCart('${item.id}')" title="Eliminar">✕</button></div>`;
+      }).join('');
+      updateCartTotals(subtotal, totalDiscount, finalTotal);
+    }
+
+    function updateCartTotals(subtotal, discount, total) {
+      document.getElementById('cartSubtotal').textContent = `$${subtotal.toLocaleString('es-AR')}`;
+      const discRow = document.getElementById('cartDiscountRow');
+      if (discount > 0) {
+        discRow.style.display = 'flex';
+        document.getElementById('cartDiscountAmt').textContent = `-$${discount.toLocaleString('es-AR')}`;
+      } else {
+        discRow.style.display = 'none';
+      }
+      document.getElementById('cartTotal').textContent = `$${total.toLocaleString('es-AR')}`;
+    }
+
+    /* ============================================================
+       CHECKOUT SYSTEM
+    ============================================================ */
+    function openCheckout() {
+      closeCartDrawer();
+      const container = document.getElementById('checkoutContainer');
+      let subtotal = 0, totalDiscount = 0, finalTotal = 0;
+      const itemsHtml = cart.map(item => {
+        const orig = parseInt(item.price) || 0;
+        const sale = item.salePrice ? parseInt(item.salePrice) : orig;
+        subtotal += orig; totalDiscount += (orig - sale); finalTotal += sale;
+        return `<div class="checkout-item"><img src="${item.image}" alt="${item.name}"/><div class="checkout-item-info"><div class="checkout-item-name">${item.name}</div><div class="checkout-item-meta">${item.color} · ${item.sizes.join(', ')}</div></div><div class="checkout-item-price">$${sale.toLocaleString('es-AR')}</div></div>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="checkout-header">
+          <h2>🔒 CHECKOUT SEGURO</h2>
+          <div class="checkout-security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> CONEXIÓN SEGURA</div>
+        </div>
+
+        <div class="checkout-section">
+          <div class="checkout-section-title">📦 RESUMEN DEL PEDIDO</div>
+          ${itemsHtml}
+          <div class="checkout-totals">
+            <div class="cart-summary-row"><span>Subtotal</span><span>$${subtotal.toLocaleString('es-AR')}</span></div>
+            ${totalDiscount > 0 ? `<div class="cart-summary-row discount"><span>Descuento HOT SALE -30%</span><span>-$${totalDiscount.toLocaleString('es-AR')}</span></div>` : ''}
+            <div class="cart-summary-row total"><span>TOTAL A PAGAR</span><span>$${finalTotal.toLocaleString('es-AR')}</span></div>
+          </div>
+        </div>
+
+        <div class="checkout-section">
+          <div class="checkout-section-title">👤 TUS DATOS</div>
+          <div class="checkout-form-group"><label>Nombre completo *</label><input type="text" id="checkName" placeholder="Tu nombre" required/></div>
+          <div class="checkout-form-group"><label>WhatsApp / Teléfono *</label><input type="tel" id="checkPhone" placeholder="Ej: 11 7615-9034" required/></div>
+          <div class="checkout-form-group"><label>Email (para recibir comprobante)</label><input type="email" id="checkEmail" placeholder="tu@email.com"/></div>
+        </div>
+
+        <div class="checkout-section">
+          <div class="checkout-section-title">💳 MÉTODO DE PAGO</div>
+          <div class="payment-method selected" onclick="selectPayment(this, 'transfer')">
+            <div class="payment-method-header">
+              <div class="payment-method-radio"></div>
+              <span class="payment-method-name">Transferencia Bancaria / Ualá</span>
+            </div>
+            <div class="payment-method-body">
+              <p>Realizá la transferencia al siguiente CBU:</p>
+              <div class="cbu-display">
+                <span>3840200500000023425718</span>
+                <button class="cbu-copy-btn" onclick="event.stopPropagation(); navigator.clipboard.writeText('3840200500000023425718'); this.textContent='¡COPIADO!'; setTimeout(()=>this.textContent='COPIAR',2000)">COPIAR</button>
+              </div>
+              <p>Titular: <strong>Zenda Sportswear</strong></p>
+              <p>Una vez realizada la transferencia, confirmá tu pedido y envianos el comprobante por WhatsApp.</p>
+            </div>
+          </div>
+
+          <div class="payment-method" onclick="selectPayment(this, 'mercadopago')">
+            <div class="payment-method-header">
+              <div class="payment-method-radio"></div>
+              <span class="payment-method-name">Mercado Pago</span>
+            </div>
+            <div class="payment-method-body">
+              <p>Podés transferir desde Mercado Pago usando nuestro CBU:</p>
+              <div class="cbu-display">
+                <span>3840200500000023425718</span>
+                <button class="cbu-copy-btn" onclick="event.stopPropagation(); navigator.clipboard.writeText('3840200500000023425718'); this.textContent='¡COPIADO!'; setTimeout(()=>this.textContent='COPIAR',2000)">COPIAR</button>
+              </div>
+              <p>Buscá el CBU en la sección <strong>"Transferir"</strong> de tu app Mercado Pago.</p>
+              <p>También podés usar tarjeta de débito o crédito a través de Mercado Pago.</p>
+            </div>
+          </div>
+
+          <div class="payment-method" onclick="selectPayment(this, 'debit')">
+            <div class="payment-method-header">
+              <div class="payment-method-radio"></div>
+              <span class="payment-method-name">Tarjeta de Débito</span>
+            </div>
+            <div class="payment-method-body">
+              <p>Podés pagar con tu tarjeta de débito realizando una transferencia desde tu homebanking al CBU:</p>
+              <div class="cbu-display">
+                <span>3840200500000023425718</span>
+                <button class="cbu-copy-btn" onclick="event.stopPropagation(); navigator.clipboard.writeText('3840200500000023425718'); this.textContent='¡COPIADO!'; setTimeout(()=>this.textContent='COPIAR',2000)">COPIAR</button>
+              </div>
+              <p>Todas las transferencias a cuentas Ualá son <strong>inmediatas</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-section">
+          <div class="checkout-section-title">📧 NOTIFICACIÓN</div>
+          <label class="checkout-checkbox">
+            <input type="checkbox" id="checkEmailReceipt" checked/>
+            <span>Quiero recibir el comprobante por email desde <strong>zenda.tees@gmail.com</strong></span>
+          </label>
+        </div>
+
+        <div class="checkout-section">
+          <div class="security-badges">
+            <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> SSL Seguro</div>
+            <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Datos Protegidos</div>
+            <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Compra Segura</div>
+            <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Encriptación 256-bit</div>
+          </div>
+          <button class="checkout-confirm-btn" id="confirmOrderBtn" onclick="confirmOrder()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            CONFIRMAR PEDIDO
+          </button>
+        </div>
+      `;
+      document.getElementById('checkoutOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('checkoutOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeCheckout();
+    });
+
+    let selectedPayment = 'transfer';
+    function selectPayment(el, method) {
+      selectedPayment = method;
+      document.querySelectorAll('.payment-method').forEach(pm => pm.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function confirmOrder() {
+      const name = document.getElementById('checkName').value.trim();
+      const phone = document.getElementById('checkPhone').value.trim();
+      const email = document.getElementById('checkEmail').value.trim();
+      const wantsEmail = document.getElementById('checkEmailReceipt').checked;
+
+      if (!name || !phone) {
+        showCartToast('Por favor completá nombre y teléfono');
+        return;
+      }
+
+      // Build order summary text
+      let orderText = `🛒 *NUEVO PEDIDO ZENDA*\n\n`;
+      orderText += `👤 *Cliente:* ${name}\n📱 *Tel:* ${phone}\n`;
+      if (email) orderText += `📧 *Email:* ${email}\n`;
+      orderText += `💳 *Pago:* ${selectedPayment === 'transfer' ? 'Transferencia Bancaria' : selectedPayment === 'mercadopago' ? 'Mercado Pago' : 'Tarjeta de Débito'}\n\n`;
+      orderText += `📦 *Productos:*\n`;
+      let total = 0;
+      cart.forEach(item => {
+        const price = item.salePrice ? parseInt(item.salePrice) : parseInt(item.price);
+        total += price;
+        orderText += `• ${item.name} (${item.color}, ${item.sizes.join('/')}) — $${price.toLocaleString('es-AR')}\n`;
+      });
+      orderText += `\n💰 *TOTAL: $${total.toLocaleString('es-AR')}*\n`;
+      if (isHotSale) orderText += `🔥 *HOT SALE -30% aplicado*\n`;
+
+      // Open WhatsApp to Zenda with order details
+      const waUrl = `https://wa.me/541176159034?text=${encodeURIComponent(orderText)}`;
+      window.open(waUrl, '_blank');
+
+      // If user wants email receipt, open mailto
+      if (wantsEmail && email) {
+        const subject = encodeURIComponent(`Pedido Zenda Sportswear — ${name}`);
+        const body = encodeURIComponent(`Hola ${name},\n\nGracias por tu compra en Zenda Sportswear!\n\nResumen del pedido:\n${cart.map(i => `• ${i.name} (${i.color}, ${i.sizes.join('/')}) — $${(i.salePrice ? parseInt(i.salePrice) : parseInt(i.price)).toLocaleString('es-AR')}`).join('\n')}\n\nTotal: $${total.toLocaleString('es-AR')}\nMétodo de pago: ${selectedPayment === 'transfer' ? 'Transferencia Bancaria' : selectedPayment === 'mercadopago' ? 'Mercado Pago' : 'Tarjeta de Débito'}\n\nTe contactaremos por WhatsApp para confirmar.\n\nZenda Sportswear`);
+        setTimeout(() => { window.open(`mailto:${email}?cc=zenda.tees@gmail.com&subject=${subject}&body=${body}`, '_self'); }, 500);
+      }
+
+      // Also send email notification to Zenda
+      const zenSubject = encodeURIComponent(`🛒 Nuevo Pedido — ${name}`);
+      const zenBody = encodeURIComponent(orderText.replace(/\*/g, '').replace(/\n/g, '\n'));
+      setTimeout(() => { window.open(`mailto:zenda.tees@gmail.com?subject=${zenSubject}&body=${zenBody}`, '_self'); }, 1200);
+
+      // Mark products as sold in memory
+      cart.forEach(cartItem => {
+        const prod = allProducts.find(p => p.id === cartItem.id);
+        if (prod) prod.sold = true;
+      });
+
+      // Clear cart
+      cart = [];
+      saveCart();
+
+      // Show success screen
+      const container = document.getElementById('checkoutContainer');
+      container.innerHTML = `
+        <div class="checkout-success">
+          <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <h2>¡PEDIDO CONFIRMADO!</h2>
+          <p>Estamos preparando tu pedido 🎉</p>
+          <p>Te contactaremos desde <span class="success-email">zenda.tees@gmail.com</span> y por WhatsApp para confirmar el pago y coordinar el envío.</p>
+          <p style="margin-top:20px;font-size:11px;color:#555">Podés cerrar esta ventana o seguir explorando el catálogo.</p>
+          <button class="cart-checkout-btn" style="margin-top:24px;max-width:300px;margin-left:auto;margin-right:auto;" onclick="closeCheckout(); renderCatalog(getFiltered());">VOLVER AL CATÁLOGO</button>
+        </div>
+      `;
+    }
   </script>
 
 </body>
