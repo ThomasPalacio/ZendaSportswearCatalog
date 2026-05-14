@@ -12,6 +12,8 @@
   <meta property="og:type" content="website" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     /* ============================================================
        DESIGN TOKENS
@@ -1901,6 +1903,142 @@
     .cart-toast.show { transform: translateX(0); }
 
     /* ============================================================
+       CHECKOUT STEPS WIZARD
+    ============================================================ */
+    .checkout-steps-bar {
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 24px; gap: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .checkout-step-item {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .checkout-step-circle {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      transition: all 0.3s; flex-shrink: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    .checkout-step-item.active .checkout-step-circle {
+      border-color: var(--accent); background: var(--accent); color: #000;
+    }
+    .checkout-step-item.done .checkout-step-circle {
+      border-color: #4caf50; background: #4caf50; color: #fff;
+    }
+    .checkout-step-label {
+      font-size: 10px; letter-spacing: 1px; color: var(--muted);
+      text-transform: uppercase; font-family: 'Inter', sans-serif;
+      transition: color 0.3s;
+    }
+    .checkout-step-item.active .checkout-step-label { color: var(--accent); }
+    .checkout-step-item.done .checkout-step-label { color: #4caf50; }
+    .checkout-step-connector {
+      width: 40px; height: 1px; background: var(--border);
+      margin: 0 8px; flex-shrink: 0;
+    }
+    .checkout-step-connector.done { background: #4caf50; }
+
+    /* Step Panels */
+    .checkout-panel { display: none; }
+    .checkout-panel.active { display: block; animation: panelFadeIn 0.35s ease; }
+    @keyframes panelFadeIn { from { opacity:0; transform:translateX(12px); } to { opacity:1; transform:translateX(0); } }
+
+    /* Form rows */
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .form-row-3 {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+    }
+    .checkout-form-group input,
+    .checkout-form-group select {
+      width: 100%; padding: 12px 14px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .checkout-form-group select option { background: var(--surface-2); }
+    .checkout-form-group input:focus,
+    .checkout-form-group select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+    .checkout-form-group input::placeholder { color: #444; }
+    .input-valid { border-color: #4caf50 !important; }
+    .input-error { border-color: var(--red) !important; }
+    .field-error-msg { font-size: 10px; color: var(--red); margin-top: 4px; letter-spacing: 0.5px; display: none; }
+    .field-error-msg.show { display: block; }
+
+    /* Size selector in checkout */
+    .checkout-item-size-select {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 6px;
+    }
+    .checkout-item-size-select label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+    .checkout-item-size-select select {
+      background: var(--surface-3); border: 1px solid var(--border);
+      color: var(--white); border-radius: 3px;
+      padding: 4px 8px; font-size: 12px; font-family: 'Inter', sans-serif;
+      cursor: pointer;
+    }
+    .checkout-item-size-select select:focus { outline: none; border-color: var(--accent); }
+
+    /* Step navigation buttons */
+    .checkout-nav-row {
+      display: flex; gap: 10px; margin-top: 20px;
+    }
+    .checkout-back-btn {
+      flex: 0 0 auto; padding: 13px 20px;
+      background: transparent; border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--muted);
+      font-family: 'Inter', sans-serif; font-size: 13px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .checkout-back-btn:hover { border-color: var(--white); color: var(--white); }
+    .checkout-next-btn {
+      flex: 1; padding: 14px;
+      background: var(--accent); color: #000; border: none;
+      border-radius: var(--radius);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 3px;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .checkout-next-btn:hover { background: #fff; transform: translateY(-1px); }
+
+    /* Cart item qty controls */
+    .cart-item-qty {
+      display: flex; align-items: center; gap: 6px; margin-top: 4px;
+    }
+    .qty-btn {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--white); cursor: pointer; font-size: 14px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .qty-num { font-size: 13px; font-weight: 600; min-width: 20px; text-align: center; }
+    .cart-clear-btn {
+      width: 100%; margin-top: 8px; padding: 8px;
+      background: transparent; border: 1px solid rgba(255,60,60,0.3);
+      color: var(--red); border-radius: var(--radius);
+      font-size: 11px; letter-spacing: 1px; cursor: pointer;
+      transition: all 0.2s; font-family: 'Inter', sans-serif;
+    }
+    .cart-clear-btn:hover { background: rgba(255,60,60,0.1); border-color: var(--red); }
+
+    /* Email sending status */
+    .email-status {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; padding: 10px 14px;
+      border-radius: var(--radius); margin-top: 12px;
+    }
+    .email-status.sending { background: rgba(232,255,0,0.08); color: var(--accent); border: 1px solid var(--accent-dim); }
+    .email-status.sent { background: rgba(76,175,80,0.1); color: #4caf50; border: 1px solid rgba(76,175,80,0.3); }
+    .email-status.error { background: rgba(255,60,60,0.1); color: var(--red); border: 1px solid rgba(255,60,60,0.3); }
+
+    /* ============================================================
        CHECKOUT RESPONSIVE
     ============================================================ */
     @media (max-width: 768px) {
@@ -1915,6 +2053,11 @@
       .cart-header-btn { width: 36px; height: 36px; }
       .cart-header-btn svg { width: 16px; height: 16px; }
       .card-discount-badge { font-size: 8px; padding: 3px 7px; top: 8px; left: 8px; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-row-3 { grid-template-columns: 1fr 1fr; }
+      .checkout-steps-bar { padding: 14px 12px; gap: 0; }
+      .checkout-step-label { display: none; }
+      .checkout-step-connector { width: 24px; }
     }
   </style>
 </head>
@@ -2080,6 +2223,7 @@
       <div class="cart-summary-row discount" id="cartDiscountRow" style="display:none"><span>Descuento HOT SALE -30%</span><span id="cartDiscountAmt">-$0</span></div>
       <div class="cart-summary-row total"><span>TOTAL</span><span id="cartTotal">$0</span></div>
       <button class="cart-checkout-btn" id="cartCheckoutBtn" onclick="openCheckout()" disabled>IR AL CHECKOUT</button>
+      <button class="cart-clear-btn" id="cartClearBtn" onclick="clearCart()" style="display:none">🗑 VACIAR CARRITO</button>
     </div>
   </div>
 
@@ -2747,13 +2891,16 @@
     function renderCartDrawer() {
       const container = document.getElementById('cartItems');
       const checkoutBtn = document.getElementById('cartCheckoutBtn');
+      const clearBtn = document.getElementById('cartClearBtn');
       if (cart.length === 0) {
         container.innerHTML = `<div class="cart-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p>Tu carrito está vacío</p><span>¡Explorá el catálogo y encontrá tu prenda!</span></div>`;
         checkoutBtn.disabled = true;
+        if (clearBtn) clearBtn.style.display = 'none';
         updateCartTotals(0, 0, 0);
         return;
       }
       checkoutBtn.disabled = false;
+      if (clearBtn) clearBtn.style.display = 'block';
       let subtotal = 0, totalDiscount = 0, finalTotal = 0;
       container.innerHTML = cart.map(item => {
         const origPrice = parseInt(item.price) || 0;
@@ -2782,115 +2929,175 @@
     }
 
     /* ============================================================
-       CHECKOUT SYSTEM
+       EMAILJS INIT — Service ID: service_5yrkl1m
+       ⚠️ REEMPLAZÁ YOUR_PUBLIC_KEY con tu Public Key de emailjs.com
+       ⚠️ REEMPLAZÁ TEMPLATE_ADMIN_ID con el Template ID para admin
+       ⚠️ REEMPLAZÁ TEMPLATE_CLIENT_ID con el Template ID para cliente
     ============================================================ */
+    const EMAILJS_PUBLIC_KEY   = 'vl34eAH3rJoughS80';
+    const EMAILJS_SERVICE_ID   = 'service_5yrkl1m';
+    const EMAILJS_TEMPLATE_ADMIN  = 'template_zenda_admin';
+    const EMAILJS_TEMPLATE_CLIENT = 'template_zenda_client';
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    /* ============================================================
+       CHECKOUT SYSTEM — 3-Step Wizard
+    ============================================================ */
+    let checkoutStep = 1;
+    let selectedPayment = 'transfer';
+    let checkoutTotals = { subtotal: 0, discount: 0, total: 0 };
+
     function openCheckout() {
       closeCartDrawer();
-      const container = document.getElementById('checkoutContainer');
+      checkoutStep = 1;
+      selectedPayment = 'transfer';
       let subtotal = 0, totalDiscount = 0, finalTotal = 0;
-      const itemsHtml = cart.map(item => {
+      cart.forEach(item => {
         const orig = parseInt(item.price) || 0;
         const sale = item.salePrice ? parseInt(item.salePrice) : orig;
         subtotal += orig; totalDiscount += (orig - sale); finalTotal += sale;
-        return `<div class="checkout-item"><img src="${item.image}" alt="${item.name}"/><div class="checkout-item-info"><div class="checkout-item-name">${item.name}</div><div class="checkout-item-meta">${item.color} · ${item.sizes.join(', ')}</div></div><div class="checkout-item-price">$${sale.toLocaleString('es-AR')}</div></div>`;
+      });
+      checkoutTotals = { subtotal, discount: totalDiscount, total: finalTotal };
+
+      const itemsHtmlStep1 = cart.map((item, idx) => {
+        const orig = parseInt(item.price) || 0;
+        const sale = item.salePrice ? parseInt(item.salePrice) : orig;
+        const sizeOpts = item.sizes.map(s => `<option value="${s}">${s}</option>`).join('');
+        const priceHtml = item.salePrice
+          ? `<span style="text-decoration:line-through;color:#888;font-size:11px;margin-right:4px">$${orig.toLocaleString('es-AR')}</span><span style="color:#ff3c3c;font-weight:700">$${sale.toLocaleString('es-AR')}</span>`
+          : `<span style="color:var(--accent);font-weight:600">$${orig.toLocaleString('es-AR')}</span>`;
+        return `<div class="checkout-item"><img src="${item.image}" alt="${item.name}"/><div class="checkout-item-info" style="flex:1"><div class="checkout-item-name">${item.name}</div><div class="checkout-item-meta">${item.color}</div><div class="checkout-item-size-select"><label>Talle:</label><select id="sizeSelect_${idx}">${sizeOpts}</select></div></div><div class="checkout-item-price">${priceHtml}</div></div>`;
       }).join('');
 
+      const discountRow = totalDiscount > 0 ? `<div class="cart-summary-row discount"><span>🔥 HOT SALE -30%</span><span>-$${totalDiscount.toLocaleString('es-AR')}</span></div>` : '';
+
+      const stepsBar = `<div class="checkout-steps-bar"><div class="checkout-step-item active" id="stepItem1"><div class="checkout-step-circle">1</div><span class="checkout-step-label">Resumen</span></div><div class="checkout-step-connector" id="conn1"></div><div class="checkout-step-item" id="stepItem2"><div class="checkout-step-circle">2</div><span class="checkout-step-label">Tus Datos</span></div><div class="checkout-step-connector" id="conn2"></div><div class="checkout-step-item" id="stepItem3"><div class="checkout-step-circle">3</div><span class="checkout-step-label">Pago</span></div></div>`;
+
+      const container = document.getElementById('checkoutContainer');
       container.innerHTML = `
         <div class="checkout-header">
           <h2>🔒 CHECKOUT SEGURO</h2>
-          <div class="checkout-security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> CONEXIÓN SEGURA</div>
+          <div class="checkout-security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> HTTPS · SSL 256-bit</div>
         </div>
-
-        <div class="checkout-section">
-          <div class="checkout-section-title">📦 RESUMEN DEL PEDIDO</div>
-          ${itemsHtml}
-          <div class="checkout-totals">
-            <div class="cart-summary-row"><span>Subtotal</span><span>$${subtotal.toLocaleString('es-AR')}</span></div>
-            ${totalDiscount > 0 ? `<div class="cart-summary-row discount"><span>Descuento HOT SALE -30%</span><span>-$${totalDiscount.toLocaleString('es-AR')}</span></div>` : ''}
-            <div class="cart-summary-row total"><span>TOTAL A PAGAR</span><span>$${finalTotal.toLocaleString('es-AR')}</span></div>
+        ${stepsBar}
+        <!-- PASO 1: RESUMEN -->
+        <div class="checkout-panel active" id="panel1">
+          <div class="checkout-section">
+            <div class="checkout-section-title">📦 RESUMEN DEL PEDIDO</div>
+            ${itemsHtmlStep1}
+            <div class="checkout-totals" style="margin-top:14px">
+              <div class="cart-summary-row"><span>Subtotal</span><span>$${subtotal.toLocaleString('es-AR')}</span></div>
+              ${discountRow}
+              <div class="cart-summary-row total"><span>TOTAL A PAGAR</span><span>$${finalTotal.toLocaleString('es-AR')}</span></div>
+            </div>
+            <div class="security-badges" style="padding:14px 0 4px">
+              <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>SSL 256-bit</div>
+              <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Datos Protegidos</div>
+              <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Compra Segura</div>
+            </div>
+            <div class="checkout-nav-row"><button class="checkout-next-btn" onclick="goToStep(2)">CONTINUAR →</button></div>
           </div>
         </div>
-
-        <div class="checkout-section">
-          <div class="checkout-section-title">👤 TUS DATOS</div>
-          <div class="checkout-form-group"><label>Nombre completo *</label><input type="text" id="checkName" placeholder="Tu nombre" required/></div>
-          <div class="checkout-form-group"><label>WhatsApp / Teléfono *</label><input type="tel" id="checkPhone" placeholder="Ej: 11 7615-9034" required/></div>
-          <div class="checkout-form-group"><label>Email (para recibir comprobante)</label><input type="email" id="checkEmail" placeholder="tu@email.com"/></div>
-        </div>
-
-        <div class="checkout-section">
-          <div class="checkout-section-title">💳 MÉTODO DE PAGO</div>
-          <div class="payment-method selected" onclick="selectPayment(this, 'transfer')">
-            <div class="payment-method-header">
-              <div class="payment-method-radio"></div>
-              <span class="payment-method-name">Transferencia Bancaria / Ualá</span>
+        <!-- PASO 2: DATOS -->
+        <div class="checkout-panel" id="panel2">
+          <div class="checkout-section">
+            <div class="checkout-section-title">👤 TUS DATOS PERSONALES</div>
+            <div class="form-row">
+              <div class="checkout-form-group"><label>Nombre *</label><input type="text" id="checkFirstName" placeholder="Tu nombre" autocomplete="given-name"/><div class="field-error-msg" id="errFirstName">Campo requerido</div></div>
+              <div class="checkout-form-group"><label>Apellido *</label><input type="text" id="checkLastName" placeholder="Tu apellido" autocomplete="family-name"/><div class="field-error-msg" id="errLastName">Campo requerido</div></div>
             </div>
-            <div class="payment-method-body">
-              <p>Realizá la transferencia al siguiente CBU:</p>
-              <div class="cbu-display">
-                <span>3840200500000023425718</span>
-                <button class="cbu-copy-btn" onclick="event.stopPropagation(); navigator.clipboard.writeText('3840200500000023425718'); this.textContent='¡COPIADO!'; setTimeout(()=>this.textContent='COPIAR',2000)">COPIAR</button>
-              </div>
-              <p>Titular: <strong>Zenda Sportswear</strong></p>
-              <p>Una vez realizada la transferencia, confirmá tu pedido y envianos el comprobante por WhatsApp.</p>
+            <div class="form-row">
+              <div class="checkout-form-group"><label>DNI / Documento *</label><input type="text" id="checkDNI" placeholder="Ej: 38.456.789" inputmode="numeric"/><div class="field-error-msg" id="errDNI">DNI requerido para verificar el pago</div></div>
+              <div class="checkout-form-group"><label>WhatsApp / Teléfono *</label><input type="tel" id="checkPhone" placeholder="Ej: 11 7615-9034" autocomplete="tel"/><div class="field-error-msg" id="errPhone">Campo requerido</div></div>
             </div>
-          </div>
-
-          <div class="payment-method" onclick="selectPayment(this, 'mercadopago')">
-            <div class="payment-method-header">
-              <div class="payment-method-radio"></div>
-              <span class="payment-method-name">Mercado Pago</span>
+            <div class="checkout-form-group"><label>Email * (recibirás tu confirmación aquí)</label><input type="email" id="checkEmail" placeholder="tu@email.com" autocomplete="email"/><div class="field-error-msg" id="errEmail">Email válido requerido</div></div>
+            <div class="checkout-section-title" style="margin-top:18px">📍 DIRECCIÓN DE ENVÍO</div>
+            <div class="checkout-form-group"><label>Dirección (calle y número) *</label><input type="text" id="checkAddress" placeholder="Ej: Av. Corrientes 1234" autocomplete="street-address"/><div class="field-error-msg" id="errAddress">Campo requerido</div></div>
+            <div class="form-row">
+              <div class="checkout-form-group"><label>Ciudad *</label><input type="text" id="checkCity" placeholder="Ej: Buenos Aires" autocomplete="address-level2"/><div class="field-error-msg" id="errCity">Campo requerido</div></div>
+              <div class="checkout-form-group"><label>Provincia *</label><select id="checkProvince" autocomplete="address-level1"><option value="">Seleccioná...</option><option>Buenos Aires</option><option>CABA</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></select><div class="field-error-msg" id="errProvince">Seleccioná una provincia</div></div>
             </div>
-            <div class="payment-method-body">
-              <p>Podés transferir desde Mercado Pago usando nuestro CBU:</p>
-              <div class="cbu-display">
-                <span>3840200500000023425718</span>
-                <button class="cbu-copy-btn" onclick="event.stopPropagation(); navigator.clipboard.writeText('3840200500000023425718'); this.textContent='¡COPIADO!'; setTimeout(()=>this.textContent='COPIAR',2000)">COPIAR</button>
-              </div>
-              <p>Buscá el CBU en la sección <strong>"Transferir"</strong> de tu app Mercado Pago.</p>
-              <p>También podés usar tarjeta de débito o crédito a través de Mercado Pago.</p>
-            </div>
-          </div>
-
-          <div class="payment-method" onclick="selectPayment(this, 'debit')">
-            <div class="payment-method-header">
-              <div class="payment-method-radio"></div>
-              <span class="payment-method-name">Tarjeta de Débito</span>
-            </div>
-            <div class="payment-method-body">
-              <p>Podés pagar con tu tarjeta de débito realizando una transferencia desde tu homebanking al CBU:</p>
-              <div class="cbu-display">
-                <span>3840200500000023425718</span>
-                <button class="cbu-copy-btn" onclick="event.stopPropagation(); navigator.clipboard.writeText('3840200500000023425718'); this.textContent='¡COPIADO!'; setTimeout(()=>this.textContent='COPIAR',2000)">COPIAR</button>
-              </div>
-              <p>Todas las transferencias a cuentas Ualá son <strong>inmediatas</strong>.</p>
+            <div class="checkout-form-group" style="max-width:180px"><label>Código Postal *</label><input type="text" id="checkCP" placeholder="Ej: 1414" inputmode="numeric" autocomplete="postal-code"/><div class="field-error-msg" id="errCP">Campo requerido</div></div>
+            <div class="checkout-nav-row">
+              <button class="checkout-back-btn" onclick="goToStep(1)">← Atrás</button>
+              <button class="checkout-next-btn" onclick="validateStep2AndProceed()">CONTINUAR →</button>
             </div>
           </div>
         </div>
-
-        <div class="checkout-section">
-          <div class="checkout-section-title">📧 NOTIFICACIÓN</div>
-          <label class="checkout-checkbox">
-            <input type="checkbox" id="checkEmailReceipt" checked/>
-            <span>Quiero recibir el comprobante por email desde <strong>zenda.tees@gmail.com</strong></span>
-          </label>
-        </div>
-
-        <div class="checkout-section">
-          <div class="security-badges">
-            <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> SSL Seguro</div>
-            <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Datos Protegidos</div>
-            <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Compra Segura</div>
-            <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Encriptación 256-bit</div>
+        <!-- PASO 3: PAGO -->
+        <div class="checkout-panel" id="panel3">
+          <div class="checkout-section">
+            <div class="checkout-section-title">💳 MÉTODO DE PAGO</div>
+            <div class="payment-method selected" onclick="selectPayment(this,'transfer')">
+              <div class="payment-method-header"><div class="payment-method-radio"></div><span class="payment-method-name">🏦 Transferencia Bancaria / Ualá</span></div>
+              <div class="payment-method-body"><p>Realizá la transferencia al CBU:</p><div class="cbu-display"><span>3840200500000023425718</span><button class="cbu-copy-btn" onclick="event.stopPropagation();navigator.clipboard.writeText('3840200500000023425718');this.textContent='¡COPIADO!';setTimeout(()=>this.textContent='COPIAR',2000)">COPIAR</button></div><p>Titular: <strong>Zenda Sportswear</strong></p></div>
+            </div>
+            <div class="payment-method" onclick="selectPayment(this,'mercadopago')">
+              <div class="payment-method-header"><div class="payment-method-radio"></div><span class="payment-method-name">💙 Mercado Pago</span></div>
+              <div class="payment-method-body"><p>Transferí desde Mercado Pago usando el CBU:</p><div class="cbu-display"><span>3840200500000023425718</span><button class="cbu-copy-btn" onclick="event.stopPropagation();navigator.clipboard.writeText('3840200500000023425718');this.textContent='¡COPIADO!';setTimeout(()=>this.textContent='COPIAR',2000)">COPIAR</button></div><p>Buscá el CBU en <strong>"Transferir"</strong> de tu app Mercado Pago.</p></div>
+            </div>
+            <div class="payment-method" onclick="selectPayment(this,'debit')">
+              <div class="payment-method-header"><div class="payment-method-radio"></div><span class="payment-method-name">💳 Homebanking / Débito</span></div>
+              <div class="payment-method-body"><p>Transferí desde tu homebanking al CBU:</p><div class="cbu-display"><span>3840200500000023425718</span><button class="cbu-copy-btn" onclick="event.stopPropagation();navigator.clipboard.writeText('3840200500000023425718');this.textContent='¡COPIADO!';setTimeout(()=>this.textContent='COPIAR',2000)">COPIAR</button></div><p>Transferencias a Ualá son <strong>inmediatas</strong>.</p></div>
+            </div>
+            <div id="emailStatusMsg"></div>
+            <div class="security-badges" style="padding:14px 0 4px">
+              <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>SSL Seguro</div>
+              <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Datos Protegidos</div>
+              <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Compra Verificada</div>
+              <div class="security-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Encriptación 256-bit</div>
+            </div>
+            <div class="checkout-nav-row">
+              <button class="checkout-back-btn" onclick="goToStep(2)">← Atrás</button>
+              <button class="checkout-confirm-btn" id="confirmOrderBtn" onclick="confirmOrder()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                CONFIRMAR PEDIDO
+              </button>
+            </div>
           </div>
-          <button class="checkout-confirm-btn" id="confirmOrderBtn" onclick="confirmOrder()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            CONFIRMAR PEDIDO
-          </button>
         </div>
       `;
       document.getElementById('checkoutOverlay').classList.add('active');
       document.body.style.overflow = 'hidden';
+    }
+
+    function goToStep(step) {
+      [1,2,3].forEach(n => {
+        document.getElementById('panel'+n).classList.toggle('active', n===step);
+        const si = document.getElementById('stepItem'+n);
+        si.classList.remove('active','done');
+        if (n === step) si.classList.add('active');
+        else if (n < step) si.classList.add('done');
+      });
+      if (document.getElementById('conn1')) document.getElementById('conn1').classList.toggle('done', step > 1);
+      if (document.getElementById('conn2')) document.getElementById('conn2').classList.toggle('done', step > 2);
+      document.getElementById('checkoutOverlay').scrollTop = 0;
+      checkoutStep = step;
+    }
+
+    function validateStep2AndProceed() {
+      const fields = [
+        { id:'checkFirstName', err:'errFirstName', check: v => v.length >= 2 },
+        { id:'checkLastName',  err:'errLastName',  check: v => v.length >= 2 },
+        { id:'checkDNI',       err:'errDNI',       check: v => /\d{6,}/.test(v.replace(/\D/g,'')) },
+        { id:'checkPhone',     err:'errPhone',     check: v => v.length >= 8 },
+        { id:'checkEmail',     err:'errEmail',     check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id:'checkAddress',   err:'errAddress',   check: v => v.length >= 5 },
+        { id:'checkCity',      err:'errCity',      check: v => v.length >= 2 },
+        { id:'checkProvince',  err:'errProvince',  check: v => v !== '' },
+        { id:'checkCP',        err:'errCP',        check: v => v.length >= 3 },
+      ];
+      let ok = true;
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const val = el.value.trim();
+        const valid = f.check(val);
+        el.classList.toggle('input-error', !valid);
+        el.classList.toggle('input-valid', valid);
+        document.getElementById(f.err).classList.toggle('show', !valid);
+        if (!valid) ok = false;
+      });
+      if (ok) goToStep(3);
     }
 
     function closeCheckout() {
@@ -2902,77 +3109,113 @@
       if (e.target === this) closeCheckout();
     });
 
-    let selectedPayment = 'transfer';
     function selectPayment(el, method) {
       selectedPayment = method;
       document.querySelectorAll('.payment-method').forEach(pm => pm.classList.remove('selected'));
       el.classList.add('selected');
     }
 
-    function confirmOrder() {
-      const name = document.getElementById('checkName').value.trim();
-      const phone = document.getElementById('checkPhone').value.trim();
-      const email = document.getElementById('checkEmail').value.trim();
-      const wantsEmail = document.getElementById('checkEmailReceipt').checked;
+    async function confirmOrder() {
+      const btn = document.getElementById('confirmOrderBtn');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ PROCESANDO...';
 
-      if (!name || !phone) {
-        showCartToast('Por favor completá nombre y teléfono');
-        return;
-      }
+      const firstName = document.getElementById('checkFirstName').value.trim();
+      const lastName  = document.getElementById('checkLastName').value.trim();
+      const fullName  = `${firstName} ${lastName}`;
+      const dni       = document.getElementById('checkDNI').value.trim();
+      const phone     = document.getElementById('checkPhone').value.trim();
+      const email     = document.getElementById('checkEmail').value.trim();
+      const address   = document.getElementById('checkAddress').value.trim();
+      const city      = document.getElementById('checkCity').value.trim();
+      const province  = document.getElementById('checkProvince').value.trim();
+      const cp        = document.getElementById('checkCP').value.trim();
+      const payLabel  = selectedPayment==='transfer' ? 'Transferencia Bancaria / Ualá' : selectedPayment==='mercadopago' ? 'Mercado Pago' : 'Homebanking / Débito';
 
-      // Build order summary text
-      let orderText = `🛒 *NUEVO PEDIDO ZENDA*\n\n`;
-      orderText += `👤 *Cliente:* ${name}\n📱 *Tel:* ${phone}\n`;
-      if (email) orderText += `📧 *Email:* ${email}\n`;
-      orderText += `💳 *Pago:* ${selectedPayment === 'transfer' ? 'Transferencia Bancaria' : selectedPayment === 'mercadopago' ? 'Mercado Pago' : 'Tarjeta de Débito'}\n\n`;
-      orderText += `📦 *Productos:*\n`;
-      let total = 0;
-      cart.forEach(item => {
+      const productList = cart.map((item, idx) => {
+        const sel = document.getElementById('sizeSelect_'+idx);
+        const chosenSize = sel ? sel.value : item.sizes[0];
         const price = item.salePrice ? parseInt(item.salePrice) : parseInt(item.price);
-        total += price;
-        orderText += `• ${item.name} (${item.color}, ${item.sizes.join('/')}) — $${price.toLocaleString('es-AR')}\n`;
-      });
-      orderText += `\n💰 *TOTAL: $${total.toLocaleString('es-AR')}*\n`;
-      if (isHotSale) orderText += `🔥 *HOT SALE -30% aplicado*\n`;
+        return `• ${item.name} | Color: ${item.color} | Talle: ${chosenSize} | $${price.toLocaleString('es-AR')}`;
+      }).join('\n');
 
-      // Open WhatsApp to Zenda with order details
-      const waUrl = `https://wa.me/541176159034?text=${encodeURIComponent(orderText)}`;
-      window.open(waUrl, '_blank');
+      const total = checkoutTotals.total;
+      const hotNote = isHotSale ? '\n🔥 HOT SALE -30% aplicado' : '';
+      const orderDate = new Date().toLocaleString('es-AR');
 
-      // If user wants email receipt, open mailto
-      if (wantsEmail && email) {
-        const subject = encodeURIComponent(`Pedido Zenda Sportswear — ${name}`);
-        const body = encodeURIComponent(`Hola ${name},\n\nGracias por tu compra en Zenda Sportswear!\n\nResumen del pedido:\n${cart.map(i => `• ${i.name} (${i.color}, ${i.sizes.join('/')}) — $${(i.salePrice ? parseInt(i.salePrice) : parseInt(i.price)).toLocaleString('es-AR')}`).join('\n')}\n\nTotal: $${total.toLocaleString('es-AR')}\nMétodo de pago: ${selectedPayment === 'transfer' ? 'Transferencia Bancaria' : selectedPayment === 'mercadopago' ? 'Mercado Pago' : 'Tarjeta de Débito'}\n\nTe contactaremos por WhatsApp para confirmar.\n\nZenda Sportswear`);
-        setTimeout(() => { window.open(`mailto:${email}?cc=zenda.tees@gmail.com&subject=${subject}&body=${body}`, '_self'); }, 500);
+      const adminParams = {
+        to_email: 'zenda.tees@gmail.com',
+        order_date: orderDate,
+        client_name: fullName,
+        client_dni: dni,
+        client_phone: phone,
+        client_email: email,
+        client_address: `${address}, ${city}, ${province} (CP: ${cp})`,
+        payment_method: payLabel,
+        products_list: productList,
+        order_total: `$${total.toLocaleString('es-AR')}`,
+        hot_sale_note: hotNote,
+      };
+
+      const clientParams = {
+        to_email: email,
+        to_name: firstName,
+        order_date: orderDate,
+        payment_method: payLabel,
+        products_list: productList,
+        order_total: `$${total.toLocaleString('es-AR')}`,
+        shipping_address: `${address}, ${city}, ${province} (CP: ${cp})`,
+        hot_sale_note: hotNote,
+        cbu_number: '3840200500000023425718',
+        cbu_owner: 'Zenda Sportswear',
+      };
+
+      const statusEl = document.getElementById('emailStatusMsg');
+      statusEl.className = 'email-status sending';
+      statusEl.innerHTML = '⏳ Enviando confirmación por email...';
+
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ADMIN, adminParams);
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CLIENT, clientParams);
+        statusEl.className = 'email-status sent';
+        statusEl.innerHTML = '✅ Confirmación enviada a ' + email;
+      } catch(err) {
+        console.error('EmailJS error:', err);
+        statusEl.className = 'email-status error';
+        statusEl.innerHTML = '⚠️ Email automático falló, pero tu pedido está registrado.';
       }
 
-      // Also send email notification to Zenda
-      const zenSubject = encodeURIComponent(`🛒 Nuevo Pedido — ${name}`);
-      const zenBody = encodeURIComponent(orderText.replace(/\*/g, '').replace(/\n/g, '\n'));
-      setTimeout(() => { window.open(`mailto:zenda.tees@gmail.com?subject=${zenSubject}&body=${zenBody}`, '_self'); }, 1200);
+      // WhatsApp
+      const waText = `🛒 *NUEVO PEDIDO ZENDA*\n\n👤 *Cliente:* ${fullName}\n📋 *DNI:* ${dni}\n📱 *Tel:* ${phone}\n📧 *Email:* ${email}\n📍 *Dirección:* ${address}, ${city}, ${province} CP:${cp}\n💳 *Pago:* ${payLabel}\n\n📦 *Productos:*\n${productList}\n\n💰 *TOTAL: $${total.toLocaleString('es-AR')}*${hotNote}`;
+      window.open(`https://wa.me/541176159034?text=${encodeURIComponent(waText)}`, '_blank');
 
-      // Mark products as sold in memory
-      cart.forEach(cartItem => {
-        const prod = allProducts.find(p => p.id === cartItem.id);
-        if (prod) prod.sold = true;
-      });
-
-      // Clear cart
+      // Mark sold & clear
+      cart.forEach(ci => { const p = allProducts.find(p => p.id === ci.id); if (p) p.sold = true; });
       cart = [];
       saveCart();
 
-      // Show success screen
-      const container = document.getElementById('checkoutContainer');
-      container.innerHTML = `
+      document.getElementById('checkoutContainer').innerHTML = `
         <div class="checkout-success">
           <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
           <h2>¡PEDIDO CONFIRMADO!</h2>
-          <p>Estamos preparando tu pedido 🎉</p>
-          <p>Te contactaremos desde <span class="success-email">zenda.tees@gmail.com</span> y por WhatsApp para confirmar el pago y coordinar el envío.</p>
-          <p style="margin-top:20px;font-size:11px;color:#555">Podés cerrar esta ventana o seguir explorando el catálogo.</p>
-          <button class="cart-checkout-btn" style="margin-top:24px;max-width:300px;margin-left:auto;margin-right:auto;" onclick="closeCheckout(); renderCatalog(getFiltered());">VOLVER AL CATÁLOGO</button>
+          <p>¡Gracias, <strong>${firstName}</strong>! 🎉 Tu pedido fue registrado exitosamente.</p>
+          <p>Enviamos una confirmación a <span class="success-email">${email}</span> y nos contactaremos por WhatsApp al <strong>${phone}</strong> para coordinar el envío.</p>
+          <p style="margin-top:12px;padding:14px;background:var(--surface-2);border-radius:4px;font-size:12px;color:var(--muted);line-height:1.7;text-align:left">
+            <strong style="color:var(--white);display:block;margin-bottom:6px">Próximos pasos:</strong>
+            1️⃣ Realizá la transferencia al CBU: <strong style="color:var(--accent)">3840200500000023425718</strong><br>
+            2️⃣ Envianos el comprobante por WhatsApp al <strong>11 7615-9034</strong><br>
+            3️⃣ ¡Coordinamos el envío por Andreani! 📦
+          </p>
+          <button class="cart-checkout-btn" style="margin-top:24px;max-width:300px;margin-left:auto;margin-right:auto;" onclick="closeCheckout();renderCatalog(getFiltered());">VOLVER AL CATÁLOGO</button>
         </div>
       `;
+    }
+
+    function clearCart() {
+      if (!confirm('¿Vaciar el carrito?')) return;
+      cart = [];
+      saveCart();
+      renderCartDrawer();
     }
   </script>
 
