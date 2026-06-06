@@ -163,6 +163,11 @@
     @keyframes fathersDayBanner { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
     .fd-heart { display: inline-block; animation: heartbeat 1.2s ease-in-out infinite; }
     @keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+    /* Mundial promo bar */
+    .promo-bar.mundial { background: linear-gradient(90deg,#001A6E 0%,#003FB5 30%,#74ACDF 50%,#003FB5 70%,#001A6E 100%); background-size: 300% 100%; animation: mundialBanner 5s ease-in-out infinite; color: #fff; }
+    @keyframes mundialBanner { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    .mundial-star { display: inline-block; animation: starSpin 3s linear infinite; }
+    @keyframes starSpin { 0%{transform:rotate(0deg) scale(1)} 50%{transform:rotate(180deg) scale(1.2)} 100%{transform:rotate(360deg) scale(1)} }
 
     /* ============================================================
        FATHER'S DAY PROMO SECTION
@@ -295,6 +300,184 @@
       --arg-white: #FFFFFF;
       --arg-gold: #FCBF49;
     }
+
+    /* ---- MUNDIAL HERO SECTION ---- */
+    .mundial-hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, #000d1a 0%, #001f4d 30%, #003380 55%, #001f4d 80%, #000d1a 100%);
+      padding: 80px 48px 70px;
+      display: none; /* shown via JS */
+    }
+    /* Stripes Argentina */
+    .mundial-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg,
+          var(--arg-celeste) 0%, var(--arg-celeste) 33.3%,
+          rgba(255,255,255,0.1) 33.3%, rgba(255,255,255,0.1) 66.6%,
+          var(--arg-celeste) 66.6%, var(--arg-celeste) 100%
+        );
+      opacity: 0.05;
+      pointer-events: none;
+    }
+    /* Animated particles */
+    .mundial-hero::after {
+      content: '⭐'; position: absolute;
+      font-size: 20vw; right: -4vw; top: 50%; transform: translateY(-50%);
+      opacity: 0.04; pointer-events: none; user-select: none;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    /* Floating confetti lines */
+    .mundial-bg-lines {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .mundial-bg-lines::before {
+      content: ''; position: absolute; inset: -50%;
+      background-image:
+        repeating-linear-gradient(-45deg, transparent 0px, transparent 58px, rgba(116,172,223,0.04) 58px, rgba(116,172,223,0.04) 59px),
+        repeating-linear-gradient(45deg, transparent 0px, transparent 80px, rgba(255,255,255,0.02) 80px, rgba(255,255,255,0.02) 81px);
+      animation: heroLines 32s linear infinite;
+    }
+    .mundial-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px;
+    }
+    /* Left content */
+    .mundial-left {}
+    .mundial-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(116,172,223,0.12); border: 1px solid rgba(116,172,223,0.4);
+      border-radius: 20px; padding: 5px 16px;
+      font-size: 9px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--arg-celeste); margin-bottom: 20px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .mundial-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--arg-celeste); animation: blinkDot 1.5s ease-in-out infinite; }
+    .mundial-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 7vw, 96px); letter-spacing: 4px; line-height: 0.88;
+      margin-bottom: 18px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .mundial-title .mt-1 { display: block; color: rgba(255,255,255,0.5); font-size: 0.45em; letter-spacing: 8px; margin-bottom: 6px; }
+    .mundial-title .mt-2 { display: block; color: #fff; }
+    .mundial-title .mt-3 {
+      display: block;
+      background: linear-gradient(90deg, var(--arg-celeste) 0%, #fff 50%, var(--arg-celeste) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: shimmerText 4s linear infinite;
+    }
+    @keyframes shimmerText { to { background-position: -200% center; } }
+    .mundial-stars {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 20px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .mundial-star-item {
+      font-size: 26px;
+      animation: starPulse 2s ease-in-out infinite alternate;
+    }
+    .mundial-star-item:nth-child(2) { animation-delay: 0.3s; }
+    .mundial-star-item:nth-child(3) { animation-delay: 0.6s; }
+    .mundial-star-sub { font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.35); text-transform: uppercase; margin-left: 8px; }
+    .mundial-desc {
+      font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.5px; line-height: 1.65;
+      max-width: 480px; margin-bottom: 28px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .mundial-desc strong { color: var(--arg-celeste); }
+    /* CTA Row */
+    .mundial-ctas {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .mundial-cta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #000; border: none;
+      padding: 14px 32px; font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 3px; cursor: pointer;
+      border-radius: var(--radius); transition: all 0.3s; text-decoration: none;
+    }
+    .mundial-cta-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,255,0,0.3); }
+    .mundial-cta-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.2); padding: 13px 22px;
+      font-size: 12px; font-family: 'Inter',sans-serif; font-weight: 500; letter-spacing: 1px;
+      border-radius: var(--radius); transition: all 0.3s; text-decoration: none;
+    }
+    .mundial-cta-wa:hover { border-color: #25d366; color: #25d366; }
+    /* Discount pill */
+    .mundial-discount-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(232,255,0,0.08); border: 1px solid rgba(232,255,0,0.3);
+      border-radius: 12px; padding: 10px 18px; margin-top: 16px;
+      animation: fadeUp 0.7s 0.5s ease both;
+    }
+    .mundial-discount-pct {
+      font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 2px;
+      color: var(--accent); line-height: 1;
+      text-shadow: 0 0 24px rgba(232,255,0,0.5);
+    }
+    .mundial-discount-info { }
+    .mundial-discount-label { font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+    .mundial-discount-detail { font-size: 11px; color: rgba(116,172,223,0.8); margin-top: 2px; }
+    /* Right: Trophy + Countdown */
+    .mundial-right {
+      display: flex; flex-direction: column; align-items: center; gap: 20px; flex-shrink: 0;
+    }
+    /* Trophy */
+    .mundial-trophy-wrap {
+      position: relative; text-align: center;
+    }
+    .mundial-trophy {
+      font-size: clamp(80px, 10vw, 140px);
+      display: block; line-height: 1;
+      animation: trophyFloat 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 40px rgba(252,191,73,0.5)) drop-shadow(0 0 80px rgba(252,191,73,0.2));
+    }
+    @keyframes trophyFloat {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    .trophy-glow {
+      position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+      width: 80px; height: 20px;
+      background: radial-gradient(ellipse, rgba(252,191,73,0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse { 0%,100%{opacity:0.4;transform:translateX(-50%) scaleX(1)} 50%{opacity:0.8;transform:translateX(-50%) scaleX(1.3)} }
+    /* Flag CSS */
+    .arg-flag-css {
+      width: 64px; border-radius: 4px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+    .arg-flag-css .f-stripe { height: 14px; }
+    .arg-flag-css .f-celeste { background: var(--arg-celeste); }
+    .arg-flag-css .f-white { background: #fff; }
+    /* Mundial Countdown */
+    .mundial-countdown-wrap {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(116,172,223,0.2);
+      border-radius: 16px; padding: 20px 24px; text-align: center; min-width: 220px;
+    }
+    .mundial-cd-label { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: rgba(116,172,223,0.7); margin-bottom: 14px; }
+    .mundial-cd { display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .mundial-cd-block { display: flex; flex-direction: column; align-items: center; }
+    .mundial-cd-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 2px;
+      color: var(--arg-celeste); line-height: 1;
+      text-shadow: 0 0 20px rgba(116,172,223,0.5);
+    }
+    .mundial-cd-unit { font-size: 7px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-top: 2px; }
+    .mundial-cd-sep { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: rgba(116,172,223,0.3); line-height: 1; margin-bottom: 8px; animation: sepBlink 1s step-end infinite; }
+    .mundial-cd-deadline { margin-top: 10px; font-size: 9px; color: rgba(255,255,255,0.3); letter-spacing: 0.5px; }
+    .mundial-cd-deadline strong { color: rgba(116,172,223,0.7); }
+    /* Ended state */
+    .mundial-ended { text-align:center; font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:3px; color:var(--arg-gold); padding:10px 0; }
 
     /* ---- Banda Argentina entre secciones ---- */
     .argentina-band {
@@ -453,9 +636,16 @@
     }
     #argMundialBand .arg-band-discount { display: none; }
 
+    /* Mundial hero responsive */
+    @media (max-width: 900px) {
+      .mundial-inner { grid-template-columns: 1fr; }
+      .mundial-right { display: none; }
+      .mundial-hero { padding: 48px 16px 40px; }
+    }
     @media (max-width: 768px) {
       .argentina-band { padding: 24px 16px; }
       .arg-band-title { font-size: clamp(24px, 8vw, 40px); }
+      .mundial-title { font-size: clamp(38px, 12vw, 72px); }
     }
 
     /* ============================================================
@@ -1371,13 +1561,17 @@
   <!-- ============================================================ -->
   <!-- PROMO BAR -->
   <!-- ============================================================ -->
-  <div class="promo-bar fathers-day" id="promoBar">
+  <div class="promo-bar mundial" id="promoBar">
     <div class="promo-inner" id="promoInner">
-      <span><span class="fd-heart">👔</span> &nbsp;<strong>DÍA DEL PADRE</strong>&nbsp; · COMBO BUZO + REMERA &nbsp;$39.999&nbsp; · Hasta el 22 de Junio</span>
+      <span>🏆 <strong>MUNDIAL 2026</strong>&nbsp; · ⚽ ¡VAMOS ARGENTINA! &nbsp;·&nbsp; 20% OFF en todo el catálogo 🇦🇷⭐⭐⭐</span>
+      <span class="promo-dot"></span>
+      <span>👔 DÍA DEL PADRE · COMBO BUZO + REMERA $39.999 · Hasta el 22 de Junio</span>
       <span class="promo-dot"></span>
       <span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>
       <span class="promo-dot"></span>
-      <span><span class="fd-heart">👔</span> &nbsp;<strong>DÍA DEL PADRE</strong>&nbsp; · COMBO BUZO + REMERA &nbsp;$39.999&nbsp; · Hasta el 22 de Junio</span>
+      <span>🏆 <strong>MUNDIAL 2026</strong>&nbsp; · ⚽ ¡VAMOS ARGENTINA! &nbsp;·&nbsp; 20% OFF en todo el catálogo 🇦🇷⭐⭐⭐</span>
+      <span class="promo-dot"></span>
+      <span>👔 DÍA DEL PADRE · COMBO BUZO + REMERA $39.999 · Hasta el 22 de Junio</span>
       <span class="promo-dot"></span>
       <span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>
     </div>
@@ -1458,6 +1652,99 @@
   </section>
 
   <!-- ============================================================ -->
+  <!-- MUNDIAL 2026 HERO SECTION -->
+  <!-- ============================================================ -->
+  <section class="mundial-hero" id="mundialHeroSection">
+    <div class="mundial-bg-lines"></div>
+    <div class="mundial-inner">
+      <!-- LEFT -->
+      <div class="mundial-left">
+        <div class="mundial-eyebrow">
+          <span class="mundial-eyebrow-dot"></span>
+          FIFA World Cup 2026 · En Vivo
+        </div>
+        <div class="mundial-title">
+          <span class="mt-1">¡VAMOS</span>
+          <span class="mt-2">ARGENTINA!</span>
+          <span class="mt-3">CAMPEONES</span>
+        </div>
+        <div class="mundial-stars">
+          <span class="mundial-star-item">⭐</span>
+          <span class="mundial-star-item">⭐</span>
+          <span class="mundial-star-item">⭐</span>
+          <span class="mundial-star-sub">3 Veces Campeones del Mundo</span>
+        </div>
+        <p class="mundial-desc">
+          ¡El Mundial 2026 está en marcha! Vestite con la mejor ropa deportiva importada
+          y alentá a la <strong>Albiceleste</strong> con el estilo que se merece.
+          Cada prenda, única. Como el fútbol de Argentina. 🇦🇷
+        </p>
+        <div class="mundial-ctas">
+          <a href="#catalogMain" class="mundial-cta-btn" id="mundialCta">
+            🏆 VER CATÁLOGO
+          </a>
+          <a href="https://wa.me/541176159034?text=Hola%20Zenda!%20Quiero%20vestirme%20para%20el%20Mundial%202026%20%F0%9F%87%A6%F0%9F%87%B7%E2%9A%BD" target="_blank" rel="noopener" class="mundial-cta-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            Consultar por WhatsApp
+          </a>
+        </div>
+        <div class="mundial-discount-pill" id="mundialDiscountPill">
+          <div class="mundial-discount-pct">-20%</div>
+          <div class="mundial-discount-info">
+            <div class="mundial-discount-label">Descuento Mundial</div>
+            <div class="mundial-discount-detail">En todo el catálogo · Hasta el 19 de Julio</div>
+          </div>
+        </div>
+      </div>
+      <!-- RIGHT: Trophy + Flag + Countdown -->
+      <div class="mundial-right">
+        <div class="mundial-trophy-wrap">
+          <span class="mundial-trophy">🏆</span>
+          <div class="trophy-glow"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;justify-content:center">
+          <div class="arg-flag-css">
+            <div class="f-stripe f-celeste"></div>
+            <div class="f-stripe f-white"></div>
+            <div class="f-stripe f-celeste"></div>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:rgba(255,255,255,0.5)">ARGENTINA</div>
+          <div class="arg-flag-css">
+            <div class="f-stripe f-celeste"></div>
+            <div class="f-stripe f-white"></div>
+            <div class="f-stripe f-celeste"></div>
+          </div>
+        </div>
+        <div class="mundial-countdown-wrap">
+          <div class="mundial-cd-label">⏳ Final del Mundial · 19 Jul</div>
+          <div class="mundial-cd" id="mundialCd">
+            <div class="mundial-cd-block">
+              <span class="mundial-cd-num" id="mcdDays">00</span>
+              <span class="mundial-cd-unit">Días</span>
+            </div>
+            <span class="mundial-cd-sep">:</span>
+            <div class="mundial-cd-block">
+              <span class="mundial-cd-num" id="mcdHours">00</span>
+              <span class="mundial-cd-unit">Hrs</span>
+            </div>
+            <span class="mundial-cd-sep">:</span>
+            <div class="mundial-cd-block">
+              <span class="mundial-cd-num" id="mcdMins">00</span>
+              <span class="mundial-cd-unit">Min</span>
+            </div>
+            <span class="mundial-cd-sep">:</span>
+            <div class="mundial-cd-block">
+              <span class="mundial-cd-num" id="mcdSecs">00</span>
+              <span class="mundial-cd-unit">Seg</span>
+            </div>
+          </div>
+          <div class="mundial-cd-deadline">Final: <strong>19 de Julio, 2026</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
   <!-- TRUST STRIP -->
   <!-- ============================================================ -->
   <div class="trust-strip">
@@ -1484,12 +1771,12 @@
   <!-- ============================================================ -->
   <section class="argentina-band" id="argMundialBand">
     <div class="arg-band-left">
-      <div class="arg-band-eyebrow">⚽ FIFA World Cup 2026 · Desde el 11 de Junio</div>
+      <div class="arg-band-eyebrow">⚽ FIFA World Cup 2026 · ¡Ya empezó!</div>
       <div class="arg-band-title">
         <span class="arg-highlight">VAMOS</span> ARGENTINA
         <br>AL <span class="arg-highlight">MUNDIAL</span>
       </div>
-      <div class="arg-band-sub">Vestite con los mejores para alentar a la Albiceleste 🇦🇷</div>
+      <div class="arg-band-sub">Vestite con los mejores para alentar a la Albiceleste 🇦🇷 · Final: 19 de Julio</div>
     </div>
     <div class="arg-band-right">
       <div>
@@ -1731,7 +2018,7 @@
     </div>
     <div class="footer-bottom">
       <span class="footer-copy">© 2026 Zenda Sportswear. Todos los derechos reservados.</span>
-      <span class="footer-copy">Diseñado para el movimiento ⚡</span>
+      <span class="footer-copy">Diseñado para el movimiento ⚡ &nbsp;·&nbsp; 🇦🇷 ¡Vamos Argentina! ⭐⭐⭐</span>
     </div>
   </footer>
 
@@ -2612,9 +2899,10 @@
       const fdStart = new Date(2026,5,6,0,0,0), fdEnd = new Date(2026,5,22,23,59,59);
       isFathersDay = (now >= fdStart && now <= fdEnd);
 
-      // ── Mundial (from Jun 11) ─────────────────────────────────
-      const mundialStart = new Date(2026,5,11,0,0,0);
-      isMundial = (now >= mundialStart);
+      // ── Mundial (Jun 6 → Jul 19) ──────────────────────────────
+      const mundialStart = new Date(2026,5,6,0,0,0);  // 6 de Junio
+      const mundialEnd   = new Date(2026,6,19,23,59,59); // 19 de Julio (final)
+      isMundial = (now >= mundialStart && now <= mundialEnd);
 
       // ── Apply prices ──────────────────────────────────────────
       if (isHotSale) {
@@ -2633,40 +2921,45 @@
       const promoInner = document.getElementById('promoInner');
 
       if (isHotSale) {
-        promoBar.classList.add('hot-sale');
-        promoBar.classList.remove('fathers-day');
+        promoBar.className = 'promo-bar hot-sale';
         promoInner.innerHTML = '<span class="hs-fire">🔥</span>&nbsp;HOT SALE | 11–15 MAYO | <strong>¡30% OFF EN TODO EL CATÁLOGO!</strong>&nbsp;<span class="hs-fire">🔥</span>';
       } else if (isMundial && isFathersDay) {
-        // Ambas → alternamos mensajes
-        promoBar.classList.add('fathers-day');
+        // Ambas → promo bar Mundial con mención del Día del Padre
+        promoBar.className = 'promo-bar mundial';
         promoInner.innerHTML =
-          '<span class="fd-heart">👔</span> &nbsp;<strong>DÍA DEL PADRE</strong>&nbsp; · COMBO BUZO/CAMPERA + REMERA &nbsp;$39.999&nbsp; · Hasta el 22 de Junio' +
+          '<span>🏆 <strong>MUNDIAL 2026</strong>&nbsp; · ⚽ ¡VAMOS ARGENTINA! &nbsp;·&nbsp; 20% OFF en todo el catálogo 🇦🇷⭐⭐⭐</span>' +
           '<span class="promo-dot"></span>' +
-          '<span>⚽ <strong>MUNDIAL 2026</strong>&nbsp; · 20% OFF en todo el catálogo · No acumulable con combos' +
-          '<span class="promo-dot"></span>' +
-          '<span class="fd-heart">👔</span> &nbsp;<strong>DÍA DEL PADRE</strong>&nbsp; · COMBO BUZO/CAMPERA + REMERA &nbsp;$39.999&nbsp; · Hasta el 22 de Junio' +
-          '<span class="promo-dot"></span>' +
-          '⚽ <strong>MUNDIAL 2026</strong>&nbsp; · 20% OFF en todo el catálogo · No acumulable con combos';
-      } else if (isMundial) {
-        promoBar.classList.remove('fathers-day');
-        promoInner.innerHTML =
-          '<span>⚽ <strong>MUNDIAL ARGENTINA 2026</strong> · 20% OFF en todo el catálogo &nbsp;·&nbsp; ¡VAMOS ALBICELESTE! 🇦🇷⭐⭐⭐</span>' +
+          '<span>👔 DÍA DEL PADRE · COMBO BUZO/CAMPERA + REMERA $39.999 · Hasta el 22 de Junio</span>' +
           '<span class="promo-dot"></span>' +
           '<span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>' +
           '<span class="promo-dot"></span>' +
-          '<span>⚽ <strong>MUNDIAL ARGENTINA 2026</strong> · 20% OFF en todo el catálogo &nbsp;·&nbsp; ¡VAMOS ALBICELESTE! 🇦🇷⭐⭐⭐</span>' +
+          '<span>🏆 <strong>MUNDIAL 2026</strong>&nbsp; · ⚽ ¡VAMOS ARGENTINA! &nbsp;·&nbsp; 20% OFF en todo el catálogo 🇦🇷⭐⭐⭐</span>' +
+          '<span class="promo-dot"></span>' +
+          '<span>👔 DÍA DEL PADRE · COMBO BUZO/CAMPERA + REMERA $39.999 · Hasta el 22 de Junio</span>' +
+          '<span class="promo-dot"></span>' +
+          '<span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>';
+      } else if (isMundial) {
+        promoBar.className = 'promo-bar mundial';
+        promoInner.innerHTML =
+          '<span>🏆 <strong>MUNDIAL ARGENTINA 2026</strong> · 20% OFF en todo el catálogo &nbsp;·&nbsp; ¡VAMOS ALBICELESTE! 🇦🇷⭐⭐⭐</span>' +
+          '<span class="promo-dot"></span>' +
+          '<span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>' +
+          '<span class="promo-dot"></span>' +
+          '<span>🏆 <strong>MUNDIAL ARGENTINA 2026</strong> · 20% OFF en todo el catálogo &nbsp;·&nbsp; ¡VAMOS ALBICELESTE! 🇦🇷⭐⭐⭐</span>' +
           '<span class="promo-dot"></span>' +
           '<span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>';
       }
       // else: mantiene el del Día del Padre que ya está en el HTML
 
-      // ── Show/hide Argentina band and Hero pill ─────────────────
-      const argBand = document.getElementById('argMundialBand');
-      const heroPill = document.getElementById('heroMundialPill');
+      // ── Show/hide Mundial Hero, Argentina band and Hero pill ───
+      const mundialHero   = document.getElementById('mundialHeroSection');
+      const argBand       = document.getElementById('argMundialBand');
+      const heroPill      = document.getElementById('heroMundialPill');
       const cartArgBanner = document.getElementById('cartArgBanner');
       if (isMundial) {
-        if (argBand) argBand.style.display = 'flex';
-        if (heroPill) heroPill.style.display = 'inline-flex';
+        if (mundialHero) mundialHero.style.display = 'block';
+        if (argBand)    argBand.style.display = 'flex';
+        if (heroPill)   heroPill.style.display = 'inline-flex';
         if (cartArgBanner) cartArgBanner.style.display = 'flex';
       }
 
@@ -2680,6 +2973,46 @@
 
     // Keep processHotSale as alias for backward compat
     function processHotSale() { processPromos(); }
+
+    /* ============================================================
+       MUNDIAL 2026 COUNTDOWN — Hasta el 19 de Julio (Final)
+    ============================================================ */
+    (function() {
+      // 19 de Julio 2026, 20:00 Argentina time (UTC-3) — hora estimada final
+      const FINAL = new Date('2026-07-19T23:59:59-03:00').getTime();
+      function pad(n) { return String(n).padStart(2,'0'); }
+
+      function updateMundialCountdown() {
+        const now  = Date.now();
+        const diff = FINAL - now;
+
+        const dEl = document.getElementById('mcdDays');
+        const hEl = document.getElementById('mcdHours');
+        const mEl = document.getElementById('mcdMins');
+        const sEl = document.getElementById('mcdSecs');
+        if (!dEl) return;
+
+        if (diff <= 0) {
+          // Final terminó — mostrar mensaje especial
+          const cd = document.getElementById('mundialCd');
+          if (cd) cd.innerHTML = '<div class="mundial-ended">🏆 ¡CAMPEONES DEL MUNDO! 🏆</div>';
+          return;
+        }
+
+        const days  = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+        const mins  = Math.floor((diff % (1000*60*60)) / (1000*60));
+        const secs  = Math.floor((diff % (1000*60)) / 1000);
+
+        if (dEl) dEl.textContent = pad(days);
+        if (hEl) hEl.textContent = pad(hours);
+        if (mEl) mEl.textContent = pad(mins);
+        if (sEl) sEl.textContent = pad(secs);
+      }
+
+      updateMundialCountdown();
+      setInterval(updateMundialCountdown, 1000);
+    })();
 
     /* ============================================================
        CART SYSTEM
