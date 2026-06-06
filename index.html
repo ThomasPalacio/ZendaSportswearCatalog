@@ -158,6 +158,305 @@
     @keyframes hotSaleBanner { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
     .hs-fire { display: inline-block; animation: firePulse 1s ease-in-out infinite alternate; }
     @keyframes firePulse { from{transform:scale(1)} to{transform:scale(1.25)} }
+    /* Father's Day promo bar */
+    .promo-bar.fathers-day { background: linear-gradient(90deg,#1a1a2e,#16213e,#0f3460,#16213e,#1a1a2e); background-size: 300% 100%; animation: fathersDayBanner 6s ease-in-out infinite; color: #fff; }
+    @keyframes fathersDayBanner { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    .fd-heart { display: inline-block; animation: heartbeat 1.2s ease-in-out infinite; }
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+    /* ============================================================
+       FATHER'S DAY PROMO SECTION
+    ============================================================ */
+    .fathers-day-banner {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #0a0a1a 0%, #0f1b35 35%, #0a1628 65%, #050d1a 100%);
+      border-top: 1px solid rgba(100,150,255,0.15);
+      border-bottom: 1px solid rgba(100,150,255,0.15);
+      padding: 60px 48px;
+    }
+    .fathers-day-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(ellipse at 20% 50%, rgba(100,150,255,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 50%, rgba(232,255,0,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .fathers-day-banner::after {
+      content: '\1F45A'; position: absolute;
+      font-size: 22vw; right: -3vw; top: 50%; transform: translateY(-50%);
+      opacity: 0.04; pointer-events: none; user-select: none;
+      animation: drift 15s ease-in-out infinite alternate;
+    }
+    .fd-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .fd-left {}
+    .fd-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(100,150,255,0.12); border: 1px solid rgba(100,150,255,0.3);
+      border-radius: 20px; padding: 5px 14px;
+      font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: #7EB8FF; margin-bottom: 18px;
+    }
+    .fd-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: #7EB8FF; animation: blinkDot 1.5s ease-in-out infinite; }
+    @keyframes blinkDot { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    .fd-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 80px); letter-spacing: 4px; line-height: 0.95;
+      margin-bottom: 14px;
+    }
+    .fd-title .fd-t1 { display: block; color: rgba(255,255,255,0.55); font-size: 0.55em; letter-spacing: 6px; margin-bottom: 4px; }
+    .fd-title .fd-t2 { display: block; color: #fff; }
+    .fd-title .fd-t3 { display: block; color: var(--accent); text-shadow: 0 0 40px rgba(232,255,0,0.35); }
+    .fd-combos { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+    .fd-combo-card {
+      display: flex; align-items: center; gap: 16px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 16px 20px;
+      transition: all 0.3s ease; cursor: default;
+    }
+    .fd-combo-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(232,255,0,0.25); transform: translateX(4px); }
+    .fd-combo-card.featured { border-color: rgba(232,255,0,0.35); background: rgba(232,255,0,0.05); }
+    .fd-combo-card.featured:hover { border-color: rgba(232,255,0,0.6); }
+    .fd-combo-icon { font-size: 28px; flex-shrink: 0; }
+    .fd-combo-info { flex: 1; }
+    .fd-combo-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; color: var(--white); margin-bottom: 3px; }
+    .fd-combo-desc { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; }
+    .fd-combo-pricing { text-align: right; flex-shrink: 0; }
+    .fd-combo-before { font-size: 11px; color: #555; text-decoration: line-through; margin-bottom: 2px; }
+    .fd-combo-price { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px; color: var(--accent); line-height: 1; }
+    .fd-combo-save {
+      display: inline-block; margin-top: 3px;
+      background: rgba(232,255,0,0.15); border: 1px solid rgba(232,255,0,0.3);
+      color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+      padding: 2px 7px; border-radius: 10px;
+    }
+    .fd-combo-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--accent); color: #000;
+      font-size: 8px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 3px; margin-left: 10px;
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+    @keyframes badgePulse { 0%,100%{box-shadow:0 0 0 0 rgba(232,255,0,0.4)} 50%{box-shadow:0 0 0 6px rgba(232,255,0,0)} }
+    .fd-cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .fd-cta-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #000; border: none;
+      padding: 14px 32px; font-family: 'Bebas Neue', sans-serif;
+      font-size: 17px; letter-spacing: 3px; cursor: pointer;
+      border-radius: var(--radius); transition: all 0.3s; text-decoration: none;
+    }
+    .fd-cta-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,255,0,0.3); }
+    .fd-cta-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .fd-cta-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; }
+    .fd-cta-sub strong { color: #7EB8FF; }
+    /* Right: countdown */
+    .fd-right {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .fd-countdown-wrap {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 24px 28px; text-align: center; min-width: 240px;
+    }
+    .fd-countdown-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    .fd-countdown { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .fd-count-block { display: flex; flex-direction: column; align-items: center; }
+    .fd-count-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 2px;
+      color: var(--accent); line-height: 1;
+      text-shadow: 0 0 20px rgba(232,255,0,0.4);
+    }
+    .fd-count-unit { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+    .fd-count-sep { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: rgba(232,255,0,0.3); line-height: 1; margin-bottom: 10px; animation: sepBlink 1s step-end infinite; }
+    @keyframes sepBlink { 0%,100%{opacity:1} 50%{opacity:0.15} }
+    .fd-deadline { margin-top: 14px; font-size: 10px; letter-spacing: 1px; color: var(--muted); }
+    .fd-deadline strong { color: #7EB8FF; }
+    .fd-terms { margin-top: 10px; font-size: 9px; color: #444; letter-spacing: 0.5px; }
+
+    @media (max-width: 900px) {
+      .fd-inner { grid-template-columns: 1fr; }
+      .fd-right { display: none; }
+      .fathers-day-banner { padding: 40px 16px; }
+    }
+    @media (max-width: 768px) {
+      .fd-title { font-size: clamp(36px, 10vw, 60px); }
+      .fd-combo-card { flex-wrap: wrap; }
+      .fd-combo-pricing { width: 100%; text-align: left; display: flex; align-items: baseline; gap: 12px; }
+    }
+
+    /* ============================================================
+       MUNDIAL ARGENTINA 2026 — ESTILOS GLOBALES
+    ============================================================ */
+    :root {
+      --arg-celeste: #74ACDF;
+      --arg-white: #FFFFFF;
+      --arg-gold: #FCBF49;
+    }
+
+    /* ---- Banda Argentina entre secciones ---- */
+    .argentina-band {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #001A6E 0%, #003FB5 40%, #0051C1 60%, #001A6E 100%);
+      padding: 28px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .argentina-band::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(116,172,223,0.08) 0px, rgba(116,172,223,0.08) 33.33%,
+        rgba(255,255,255,0.12) 33.33%, rgba(255,255,255,0.12) 66.66%,
+        rgba(116,172,223,0.08) 66.66%, rgba(116,172,223,0.08) 100%
+      );
+      pointer-events: none;
+    }
+    .argentina-band::after {
+      content: '⚽'; position: absolute; right: 6%;
+      font-size: 8vw; opacity: 0.06;
+      animation: ballFloat 6s ease-in-out infinite alternate;
+      pointer-events: none; user-select: none;
+    }
+    @keyframes ballFloat { from { transform: translateY(-8px) rotate(-15deg); } to { transform: translateY(8px) rotate(15deg); } }
+
+    .arg-band-left { position: relative; z-index: 1; }
+    .arg-band-eyebrow {
+      font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--arg-celeste); margin-bottom: 6px; font-weight: 700;
+    }
+    .arg-band-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 4vw, 52px); letter-spacing: 4px;
+      color: #fff; line-height: 0.95; margin-bottom: 6px;
+    }
+    .arg-band-title .arg-highlight { color: var(--arg-celeste); }
+    .arg-band-sub { font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 1px; }
+
+    .arg-band-right { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .arg-band-discount {
+      text-align: center;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px; padding: 14px 22px;
+    }
+    .arg-band-discount-pct {
+      font-family: 'Bebas Neue', sans-serif; font-size: 52px; letter-spacing: 2px;
+      color: var(--accent); line-height: 1;
+      text-shadow: 0 0 30px rgba(232,255,0,0.5);
+    }
+    .arg-band-discount-label { font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.6); text-transform: uppercase; }
+    .arg-band-discount-note { font-size: 9px; color: rgba(116,172,223,0.8); margin-top: 4px; letter-spacing: 0.5px; }
+    .arg-band-stars { font-size: 32px; letter-spacing: 4px; animation: starPulse 2s ease-in-out infinite alternate; }
+    @keyframes starPulse { from { filter: brightness(0.8); } to { filter: brightness(1.4) drop-shadow(0 0 8px gold); } }
+    .arg-band-flag {
+      display: flex; flex-direction: column; border-radius: 6px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0;
+    }
+    .arg-flag-stripe { height: 12px; }
+    .arg-flag-stripe.s1 { background: var(--arg-celeste); }
+    .arg-flag-stripe.s2 { background: var(--arg-white); }
+    .arg-flag-stripe.s3 { background: var(--arg-celeste); }
+
+    /* Hidden by default — shown only when Mundial is active */
+    #argMundialBand { display: none; }
+
+    /* ---- Hero Argentina decoration ---- */
+    .hero-mundial-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(116,172,223,0.12); border: 1px solid rgba(116,172,223,0.35);
+      border-radius: 20px; padding: 5px 16px;
+      font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--arg-celeste); margin-bottom: 10px;
+      opacity: 0; animation: fadeUp 0.7s 0.05s ease forwards;
+    }
+    .hero-mundial-pill .pill-ball { animation: ballFloat 1.5s ease-in-out infinite alternate; display: inline-block; }
+
+    /* ---- Mundial badge on product cards ---- */
+    .badge-mundial {
+      position: absolute; top: 10px; right: 10px;
+      background: linear-gradient(135deg, var(--arg-celeste), #003FB5);
+      color: #fff; font-size: 9px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 3px; z-index: 5;
+      border: 1px solid rgba(255,255,255,0.25);
+      animation: mundialBadgePulse 2.5s ease-in-out infinite;
+    }
+    @keyframes mundialBadgePulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(116,172,223,0.4); }
+      50% { box-shadow: 0 0 0 5px rgba(116,172,223,0); }
+    }
+
+    /* ---- Combo hint in modal ---- */
+    .combo-hint {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: linear-gradient(135deg, rgba(232,255,0,0.06) 0%, rgba(232,255,0,0.02) 100%);
+      border: 1px solid rgba(232,255,0,0.3);
+      border-radius: 10px; padding: 13px 16px; margin-bottom: 12px;
+      animation: comboHintIn 0.5s 0.1s ease both;
+    }
+    @keyframes comboHintIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+    .combo-hint-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .combo-hint-body { flex: 1; }
+    .combo-hint-title { font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 2px; color: var(--accent); margin-bottom: 3px; }
+    .combo-hint-desc { font-size: 11px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+    .combo-hint-desc strong { color: var(--accent); }
+    .combo-hint-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--accent); color: #000; border: none;
+      padding: 6px 14px; font-family: 'Bebas Neue', sans-serif;
+      font-size: 12px; letter-spacing: 2px; border-radius: 3px;
+      cursor: pointer; margin-top: 8px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .combo-hint-btn:hover { background: #fff; }
+    .combo-hint-no-combine {
+      margin-top: 6px; font-size: 10px;
+      color: rgba(116,172,223,0.75); letter-spacing: 0.5px;
+    }
+
+    /* ---- Cart drawer Argentina accent ---- */
+    .cart-arg-banner {
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(90deg, rgba(0,26,110,0.6) 0%, rgba(0,63,181,0.4) 100%);
+      border-bottom: 1px solid rgba(116,172,223,0.2);
+      padding: 10px 24px; font-size: 12px; color: rgba(255,255,255,0.75); letter-spacing: 0.5px;
+    }
+    .cart-arg-banner span.flag { font-size: 16px; }
+    .cart-arg-banner strong { color: var(--arg-celeste); }
+    #cartArgBanner { display: none; }
+
+    /* ---- Checkout Argentina accent ---- */
+    .checkout-mundial-banner {
+      background: linear-gradient(135deg, rgba(0,26,110,0.5) 0%, rgba(0,63,181,0.3) 100%);
+      border: 1px solid rgba(116,172,223,0.25); border-radius: 8px;
+      padding: 12px 16px; margin: 12px 24px;
+      display: flex; align-items: center; gap: 12px;
+      font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 0.5px;
+    }
+    .checkout-mundial-banner .c-flag { font-size: 18px; }
+    .checkout-mundial-banner strong { color: var(--arg-celeste); }
+
+    /* ---- FD combo grid (2 columns on desktop) ---- */
+    .fd-combos-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px;
+    }
+    @media (max-width: 860px) { .fd-combos-grid { grid-template-columns: 1fr; gap: 10px; } }
+
+    /* ---- Mundial discount active notice ---- */
+    .mundial-active-notice {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(116,172,223,0.08); border: 1px solid rgba(116,172,223,0.25);
+      border-radius: 6px; padding: 8px 12px; margin-top: 8px;
+      font-size: 10px; color: var(--arg-celeste); letter-spacing: 0.5px;
+    }
+    #argMundialBand .arg-band-discount { display: none; }
+
+    @media (max-width: 768px) {
+      .argentina-band { padding: 24px 16px; }
+      .arg-band-title { font-size: clamp(24px, 8vw, 40px); }
+    }
 
     /* ============================================================
        HEADER
@@ -1072,15 +1371,15 @@
   <!-- ============================================================ -->
   <!-- PROMO BAR -->
   <!-- ============================================================ -->
-  <div class="promo-bar" id="promoBar">
+  <div class="promo-bar fathers-day" id="promoBar">
     <div class="promo-inner" id="promoInner">
-      <span>🚚 Envíos a todo el país &nbsp;·&nbsp; <strong>¡ENVÍO GRATIS por Correo Argentino</strong> en compras desde $33.000!</span>
+      <span><span class="fd-heart">👔</span> &nbsp;<strong>DÍA DEL PADRE</strong>&nbsp; · COMBO BUZO + REMERA &nbsp;$39.999&nbsp; · Hasta el 22 de Junio</span>
       <span class="promo-dot"></span>
-      <span>🏪 Retiro gratis en Villa del Parque y Villa Ballester</span>
+      <span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>
       <span class="promo-dot"></span>
-      <span>🚚 Envíos a todo el país &nbsp;·&nbsp; <strong>¡ENVÍO GRATIS por Correo Argentino</strong> en compras desde $33.000!</span>
+      <span><span class="fd-heart">👔</span> &nbsp;<strong>DÍA DEL PADRE</strong>&nbsp; · COMBO BUZO + REMERA &nbsp;$39.999&nbsp; · Hasta el 22 de Junio</span>
       <span class="promo-dot"></span>
-      <span>🏪 Retiro gratis en Villa del Parque y Villa Ballester</span>
+      <span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>
     </div>
   </div>
 
@@ -1131,6 +1430,9 @@
   <section class="hero" id="heroSection">
     <div class="hero-content">
       <p class="hero-eyebrow">Catálogo Oficial · Temporada 2026</p>
+      <div class="hero-mundial-pill" id="heroMundialPill" style="display:none">
+        <span class="pill-ball">⚽</span> ¡ARGENTINA AL MUNDIAL 2026! &nbsp;·&nbsp; ⭐⭐⭐
+      </div>
       <h1 class="hero-title">
         <span class="line-1">VESTÍ EL</span>
         <span class="line-2">MOVIMIENTO</span>
@@ -1176,6 +1478,158 @@
       <span><strong>Única unidad</strong> · Prendas exclusivas</span>
     </div>
   </div>
+
+  <!-- ============================================================ -->
+  <!-- ARGENTINA MUNDIAL 2026 BAND -->
+  <!-- ============================================================ -->
+  <section class="argentina-band" id="argMundialBand">
+    <div class="arg-band-left">
+      <div class="arg-band-eyebrow">⚽ FIFA World Cup 2026 · Desde el 11 de Junio</div>
+      <div class="arg-band-title">
+        <span class="arg-highlight">VAMOS</span> ARGENTINA
+        <br>AL <span class="arg-highlight">MUNDIAL</span>
+      </div>
+      <div class="arg-band-sub">Vestite con los mejores para alentar a la Albiceleste 🇦🇷</div>
+    </div>
+    <div class="arg-band-right">
+      <div>
+        <div class="arg-band-stars">⭐⭐⭐</div>
+        <div style="font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-top:4px;text-align:center">3 VECES CAMPEÓN</div>
+      </div>
+      <div class="arg-band-flag">
+        <div class="arg-flag-stripe s1"></div>
+        <div class="arg-flag-stripe s2"></div>
+        <div class="arg-flag-stripe s1"></div>
+        <div class="arg-flag-stripe s2"></div>
+        <div class="arg-flag-stripe s1"></div>
+      </div>
+      <div class="arg-band-discount" id="argDiscountBlock">
+        <div class="arg-band-discount-pct">-20%</div>
+        <div class="arg-band-discount-label">DESCUENTO MUNDIAL</div>
+        <div class="arg-band-discount-note">*No acumulable con combos Día del Padre</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FATHER'S DAY PROMO BANNER -->
+  <!-- ============================================================ -->
+  <section class="fathers-day-banner" id="fathersDayBanner">
+    <div class="fd-inner">
+      <!-- LEFT: combos -->
+      <div class="fd-left">
+        <div class="fd-eyebrow">
+          <span class="fd-eyebrow-dot"></span>
+          Oferta Limitada · Del 6 al 22 de Junio
+        </div>
+        <h2 class="fd-title">
+          <span class="fd-t1">Día del Padre</span>
+          <span class="fd-t2">COMBOS</span>
+          <span class="fd-t3">ESPECIALES 👔</span>
+        </h2>
+
+        <div class="fd-combos-grid">
+          <!-- Combo 1: Buzo + 1 Remera -->
+          <div class="fd-combo-card featured">
+            <div class="fd-combo-icon">🧥👕</div>
+            <div class="fd-combo-info">
+              <div class="fd-combo-name">
+                COMBO PAPÁ
+                <span class="fd-combo-badge">⭐ MÁS POPULAR</span>
+              </div>
+              <div class="fd-combo-desc">1 Buzo + 1 Remera</div>
+            </div>
+            <div class="fd-combo-pricing">
+              <div class="fd-combo-price">$39.999</div>
+              <div class="fd-combo-save">AHORRÁS ~$10.000</div>
+            </div>
+          </div>
+
+          <!-- Combo 2: Campera + 1 Remera -->
+          <div class="fd-combo-card">
+            <div class="fd-combo-icon">🧣👕</div>
+            <div class="fd-combo-info">
+              <div class="fd-combo-name">COMBO PAPÁ CAMPERA</div>
+              <div class="fd-combo-desc">1 Campera + 1 Remera</div>
+            </div>
+            <div class="fd-combo-pricing">
+              <div class="fd-combo-price">$39.999</div>
+              <div class="fd-combo-save">AHORRÁS ~$10.000</div>
+            </div>
+          </div>
+
+          <!-- Combo 3: Buzo + 2 Remeras -->
+          <div class="fd-combo-card">
+            <div class="fd-combo-icon">🧥👕👕</div>
+            <div class="fd-combo-info">
+              <div class="fd-combo-name">PACK PAPÁ TOTAL</div>
+              <div class="fd-combo-desc">1 Buzo + 2 Remeras</div>
+            </div>
+            <div class="fd-combo-pricing">
+              <div class="fd-combo-price">$54.999</div>
+              <div class="fd-combo-save">AHORRÁS ~$15.000</div>
+            </div>
+          </div>
+
+          <!-- Combo 4: Campera + 2 Remeras -->
+          <div class="fd-combo-card">
+            <div class="fd-combo-icon">🧣👕👕</div>
+            <div class="fd-combo-info">
+              <div class="fd-combo-name">PACK PAPÁ VIP</div>
+              <div class="fd-combo-desc">1 Campera + 2 Remeras</div>
+            </div>
+            <div class="fd-combo-pricing">
+              <div class="fd-combo-price">$54.999</div>
+              <div class="fd-combo-save">AHORRÁS ~$15.000</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fd-cta-row">
+          <a
+            href="https://wa.me/541176159034?text=Hola%20Zenda!%20Quiero%20el%20Combo%20Pap%C3%A1%20para%20el%20D%C3%ADa%20del%20Padre%20%F0%9F%91%94%20%E2%80%94%20Buzo%20%2B%20Remera%20por%20%2439.999"
+            target="_blank" rel="noopener"
+            class="fd-cta-btn"
+            id="fathersDayCta"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            PEDIR COMBO POR WHATSAPP
+          </a>
+          <span class="fd-cta-sub">Válido hasta el <strong>22 de Junio</strong> · Stock limitado</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: countdown -->
+      <div class="fd-right">
+        <div class="fd-countdown-wrap">
+          <div class="fd-countdown-label">⏳ La oferta termina en</div>
+          <div class="fd-countdown" id="fdCountdown">
+            <div class="fd-count-block">
+              <span class="fd-count-num" id="fdDays">00</span>
+              <span class="fd-count-unit">Días</span>
+            </div>
+            <span class="fd-count-sep">:</span>
+            <div class="fd-count-block">
+              <span class="fd-count-num" id="fdHours">00</span>
+              <span class="fd-count-unit">Horas</span>
+            </div>
+            <span class="fd-count-sep">:</span>
+            <div class="fd-count-block">
+              <span class="fd-count-num" id="fdMins">00</span>
+              <span class="fd-count-unit">Min</span>
+            </div>
+            <span class="fd-count-sep">:</span>
+            <div class="fd-count-block">
+              <span class="fd-count-num" id="fdSecs">00</span>
+              <span class="fd-count-unit">Seg</span>
+            </div>
+          </div>
+          <div class="fd-deadline">Válido hasta el <strong>22 de Junio, 2026</strong></div>
+          <div class="fd-terms">*Consultar disponibilidad de talles y colores</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================================================ -->
   <!-- FILTERS BAR -->
@@ -1317,6 +1771,7 @@
         <h2 id="modalTitle">Producto</h2>
         <div class="details-divider"></div>
         <div id="modalPriceWrap"></div>
+        <div id="comboHintWrap"></div>
         <div class="details-meta" id="modalMeta"></div>
         <div id="modalSizePicker"></div>
         <div id="modalActionBtns"></div>
@@ -1343,6 +1798,10 @@
     <div class="cart-drawer-header">
       <h3>🛒 MI CARRITO</h3>
       <button class="cart-close-btn" onclick="closeCartDrawer()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="cart-arg-banner" id="cartArgBanner">
+      <span class="flag">🇦🇷</span>
+      <span>⚽ <strong>20% OFF por el Mundial</strong> · Descuento aplicado automáticamente · No acumulable con combos</span>
     </div>
     <div class="sp-wrap" id="spWrap">
       <div class="sp-info">
@@ -1381,6 +1840,58 @@
   <!-- JAVASCRIPT -->
   <!-- ============================================================ -->
   <script>
+    /* ============================================================
+       FATHER'S DAY COUNTDOWN TIMER
+    ============================================================ */
+    (function() {
+      // June 22, 2026 23:59:59 Argentina time (UTC-3)
+      const DEADLINE = new Date('2026-06-22T23:59:59-03:00').getTime();
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = DEADLINE - now;
+
+        if (diff <= 0) {
+          // Promotion expired — hide the banner
+          const banner = document.getElementById('fathersDayBanner');
+          if (banner) banner.style.display = 'none';
+          const promoBar = document.getElementById('promoBar');
+          if (promoBar) {
+            promoBar.classList.remove('fathers-day');
+            document.getElementById('promoInner').innerHTML =
+              '<span>🚚 Envíos a todo el país &nbsp;·&nbsp; <strong>¡ENVÍO GRATIS por Correo Argentino</strong> en compras desde $33.000!</span>' +
+              '<span class="promo-dot"></span>' +
+              '<span>🏪 Retiro gratis en Villa del Parque y Villa Ballester</span>' +
+              '<span class="promo-dot"></span>' +
+              '<span>🚚 Envíos a todo el país &nbsp;·&nbsp; <strong>¡ENVÍO GRATIS por Correo Argentino</strong> en compras desde $33.000!</span>' +
+              '<span class="promo-dot"></span>' +
+              '<span>🏪 Retiro gratis en Villa del Parque y Villa Ballester</span>';
+          }
+          return;
+        }
+
+        const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs  = Math.floor((diff % (1000 * 60)) / 1000);
+
+        const dEl = document.getElementById('fdDays');
+        const hEl = document.getElementById('fdHours');
+        const mEl = document.getElementById('fdMins');
+        const sEl = document.getElementById('fdSecs');
+
+        if (dEl) dEl.textContent = pad(days);
+        if (hEl) hEl.textContent = pad(hours);
+        if (mEl) mEl.textContent = pad(mins);
+        if (sEl) sEl.textContent = pad(secs);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+
     /* ============================================================
        COLOR → CSS HEX MAP
     ============================================================ */
@@ -1476,8 +1987,11 @@
        STATE
     ============================================================ */
     let allProducts = [];
-    let isHotSale   = false;
-    const HOT_SALE_DISCOUNT = 0.30;
+    let isHotSale      = false;   // kept for backward compat (May Hot Sale)
+    let isMundial      = false;   // true from June 11, 2026
+    let isFathersDay   = false;   // true from June 6–22, 2026
+    const HOT_SALE_DISCOUNT   = 0.30;
+    const MUNDIAL_DISCOUNT    = 0.20;
     let cart = JSON.parse(localStorage.getItem('zendaCart') || '[]');
 
     let activeType  = '';
@@ -1858,6 +2372,58 @@
 
       buildShare(product);
       buildCarousel(product.images);
+
+      // ── Combo hint ───────────────────────────────────────
+      buildComboHint(product);
+    }
+
+    function buildComboHint(product) {
+      const wrap = document.getElementById('comboHintWrap');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      // Only show during Father's Day promo, for non-sold items
+      if (!isFathersDay || product.sold) return;
+
+      const type = product.type; // 'buzo' | 'campera' | 'remera'
+      const isBuzoCampera = (type === 'buzo' || type === 'campera');
+      const typeLabel = type === 'buzo' ? 'buzo' : type === 'campera' ? 'campera' : 'remera';
+
+      const noCombineNote = isMundial
+        ? `<div class="combo-hint-no-combine">⚽ El 20% del Mundial no es acumulable con este combo</div>`
+        : '';
+
+      let icon, title, desc, waText;
+
+      if (isBuzoCampera) {
+        icon = type === 'buzo' ? '🧥' : '🧣';
+        title = '¡ARMÁ EL COMBO PAPÁ!';
+        desc = `Sumá una <strong>remera</strong> a este ${typeLabel} y las dos prendas te salen <strong>$39.999</strong> juntas.`;
+        waText = encodeURIComponent(`Hola Zenda! Vi este ${typeLabel}: "${product.name}" y quiero armar el Combo Papá (${typeLabel} + remera) por $39.999 👔`);
+      } else {
+        // remera → suggest adding buzo or campera
+        icon = '👕';
+        title = '¡COMPLETÁ EL COMBO!';
+        desc = `Sumá un <strong>buzo o campera</strong> a esta remera y te salen <strong>$39.999</strong> las dos prendas.`;
+        waText = encodeURIComponent(`Hola Zenda! Vi esta remera: "${product.name}" y quiero armar el Combo Papá (buzo/campera + remera) por $39.999 👔`);
+      }
+
+      wrap.innerHTML = `
+        <div class="combo-hint">
+          <div class="combo-hint-icon">${icon}</div>
+          <div class="combo-hint-body">
+            <div class="combo-hint-title">${title}</div>
+            <div class="combo-hint-desc">${desc}</div>
+            <a class="combo-hint-btn"
+               href="https://wa.me/541176159034?text=${waText}"
+               target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              CONSULTAR COMBO POR WA
+            </a>
+            ${noCombineNote}
+          </div>
+        </div>
+      `;
     }
 
     function selectModalSize(size, el) {
@@ -2033,17 +2599,87 @@
     });
 
     /* ============================================================
-       HOT SALE
+       PROMOTIONS — Hot Sale / Día del Padre / Mundial 2026
     ============================================================ */
-    function processHotSale() {
-      const now = new Date(), start = new Date(2026,4,11,0,0,0), end = new Date(2026,4,15,23,59,59);
-      isHotSale = (now >= start && now <= end);
+    function processPromos() {
+      const now = new Date();
+
+      // ── Hot Sale (May 11–15) ──────────────────────────────────
+      const hsStart = new Date(2026,4,11,0,0,0), hsEnd = new Date(2026,4,15,23,59,59);
+      isHotSale = (now >= hsStart && now <= hsEnd);
+
+      // ── Día del Padre (Jun 6–22) ──────────────────────────────
+      const fdStart = new Date(2026,5,6,0,0,0), fdEnd = new Date(2026,5,22,23,59,59);
+      isFathersDay = (now >= fdStart && now <= fdEnd);
+
+      // ── Mundial (from Jun 11) ─────────────────────────────────
+      const mundialStart = new Date(2026,5,11,0,0,0);
+      isMundial = (now >= mundialStart);
+
+      // ── Apply prices ──────────────────────────────────────────
       if (isHotSale) {
-        document.getElementById('promoBar').classList.add('hot-sale');
-        document.getElementById('promoInner').innerHTML = '<span class="hs-fire">🔥</span>&nbsp;HOT SALE | 11–15 MAYO | <strong>¡30% OFF EN TODO EL CATÁLOGO!</strong>&nbsp;<span class="hs-fire">🔥</span>';
-        allProducts.forEach(p => { if (!p.sold && !p.discount && p.price) p.salePrice = Math.round(parseInt(p.price) * (1 - HOT_SALE_DISCOUNT)).toString(); });
+        // Hot Sale overrides everything (ya pasó, lógica de respaldo)
+        allProducts.forEach(p => { if (!p.sold && p.price) p.salePrice = Math.round(parseInt(p.price) * (1 - HOT_SALE_DISCOUNT)).toString(); });
+      } else if (isMundial && !isFathersDay) {
+        // Solo Mundial activo → 20% en todo
+        allProducts.forEach(p => { if (!p.sold && p.price && !p.salePrice) p.salePrice = Math.round(parseInt(p.price) * (1 - MUNDIAL_DISCOUNT)).toString(); });
+      } else if (isMundial && isFathersDay) {
+        // Ambas promos: aplicamos el 20% pero avisamos de no acumulación
+        allProducts.forEach(p => { if (!p.sold && p.price && !p.salePrice) p.salePrice = Math.round(parseInt(p.price) * (1 - MUNDIAL_DISCOUNT)).toString(); });
+      }
+
+      // ── Update promo bar ──────────────────────────────────────
+      const promoBar   = document.getElementById('promoBar');
+      const promoInner = document.getElementById('promoInner');
+
+      if (isHotSale) {
+        promoBar.classList.add('hot-sale');
+        promoBar.classList.remove('fathers-day');
+        promoInner.innerHTML = '<span class="hs-fire">🔥</span>&nbsp;HOT SALE | 11–15 MAYO | <strong>¡30% OFF EN TODO EL CATÁLOGO!</strong>&nbsp;<span class="hs-fire">🔥</span>';
+      } else if (isMundial && isFathersDay) {
+        // Ambas → alternamos mensajes
+        promoBar.classList.add('fathers-day');
+        promoInner.innerHTML =
+          '<span class="fd-heart">👔</span> &nbsp;<strong>DÍA DEL PADRE</strong>&nbsp; · COMBO BUZO/CAMPERA + REMERA &nbsp;$39.999&nbsp; · Hasta el 22 de Junio' +
+          '<span class="promo-dot"></span>' +
+          '<span>⚽ <strong>MUNDIAL 2026</strong>&nbsp; · 20% OFF en todo el catálogo · No acumulable con combos' +
+          '<span class="promo-dot"></span>' +
+          '<span class="fd-heart">👔</span> &nbsp;<strong>DÍA DEL PADRE</strong>&nbsp; · COMBO BUZO/CAMPERA + REMERA &nbsp;$39.999&nbsp; · Hasta el 22 de Junio' +
+          '<span class="promo-dot"></span>' +
+          '⚽ <strong>MUNDIAL 2026</strong>&nbsp; · 20% OFF en todo el catálogo · No acumulable con combos';
+      } else if (isMundial) {
+        promoBar.classList.remove('fathers-day');
+        promoInner.innerHTML =
+          '<span>⚽ <strong>MUNDIAL ARGENTINA 2026</strong> · 20% OFF en todo el catálogo &nbsp;·&nbsp; ¡VAMOS ALBICELESTE! 🇦🇷⭐⭐⭐</span>' +
+          '<span class="promo-dot"></span>' +
+          '<span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>' +
+          '<span class="promo-dot"></span>' +
+          '<span>⚽ <strong>MUNDIAL ARGENTINA 2026</strong> · 20% OFF en todo el catálogo &nbsp;·&nbsp; ¡VAMOS ALBICELESTE! 🇦🇷⭐⭐⭐</span>' +
+          '<span class="promo-dot"></span>' +
+          '<span>🚚 Envío gratis desde $33.000 &nbsp;·&nbsp; Retiro gratis en Villa del Parque y Villa Ballester</span>';
+      }
+      // else: mantiene el del Día del Padre que ya está en el HTML
+
+      // ── Show/hide Argentina band and Hero pill ─────────────────
+      const argBand = document.getElementById('argMundialBand');
+      const heroPill = document.getElementById('heroMundialPill');
+      const cartArgBanner = document.getElementById('cartArgBanner');
+      if (isMundial) {
+        if (argBand) argBand.style.display = 'flex';
+        if (heroPill) heroPill.style.display = 'inline-flex';
+        if (cartArgBanner) cartArgBanner.style.display = 'flex';
+      }
+
+      // ── Update discount label in cart drawer ──────────────────
+      const discLabel = document.querySelector('#cartDiscountRow span:first-child');
+      if (discLabel) {
+        if (isHotSale)   discLabel.textContent = '🔥 HOT SALE -30%';
+        if (isMundial)   discLabel.textContent = '⚽ MUNDIAL 2026 -20%';
       }
     }
+
+    // Keep processHotSale as alias for backward compat
+    function processHotSale() { processPromos(); }
 
     /* ============================================================
        CART SYSTEM
@@ -2165,11 +2801,13 @@
         return `<div class="checkout-item"><img src="${item.image}" alt="${item.name}"/><div class="checkout-item-info" style="flex:1"><div class="checkout-item-name">${item.name}</div><div class="checkout-item-meta">${item.color}</div><div class="checkout-item-size-select"><label>Talle:</label><select id="sizeSelect_${idx}">${sizeOpts}</select></div></div><div class="checkout-item-price">${ph}</div></div>`;
       }).join('');
 
-      const discRow = disc > 0 ? `<div class="cart-summary-row discount"><span>🔥 HOT SALE -30%</span><span>-$${disc.toLocaleString('es-AR')}</span></div>` : '';
+      const promoLabel = isHotSale ? '🔥 HOT SALE -30%' : isMundial ? '⚽ MUNDIAL 2026 -20%' : 'Descuento';
+      const discRow = disc > 0 ? `<div class="cart-summary-row discount"><span>${promoLabel}</span><span>-$${disc.toLocaleString('es-AR')}</span></div>` : '';
       const stepsBar = `<div class="checkout-steps-bar"><div class="checkout-step-item active" id="stepItem1"><div class="checkout-step-circle">1</div><span class="checkout-step-label">Resumen</span></div><div class="checkout-step-connector" id="conn1"></div><div class="checkout-step-item" id="stepItem2"><div class="checkout-step-circle">2</div><span class="checkout-step-label">Tus Datos</span></div><div class="checkout-step-connector" id="conn2"></div><div class="checkout-step-item" id="stepItem3"><div class="checkout-step-circle">3</div><span class="checkout-step-label">Pago</span></div></div>`;
 
       document.getElementById('checkoutContainer').innerHTML = `
         <div class="checkout-header"><h2>🔒 CHECKOUT</h2><div class="checkout-security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>HTTPS · SSL 256-bit</div></div>
+        ${isMundial ? `<div class="checkout-mundial-banner"><span class="c-flag">🇦🇷</span><span>⚽ <strong>20% OFF Mundial Argentina</strong> aplicado · ¡Vamos Albiceleste! ⭐⭐⭐ &nbsp;·&nbsp; No acumulable con combos del Día del Padre</span></div>` : ''}
         ${stepsBar}
         <div class="checkout-panel active" id="panel1">
           <div class="checkout-section">
@@ -2536,7 +3174,7 @@
         return `• ${item.name} | Color: ${item.color} | Talle: ${chosenSize} | $${price.toLocaleString('es-AR')}`;
       }).join('\n');
 
-      const hotNote   = isHotSale ? '\n🔥 HOT SALE -30% aplicado' : '';
+      const hotNote = isHotSale ? '\n🔥 HOT SALE -30% aplicado' : isMundial ? '\n⚽ 20% OFF Mundial Argentina 2026 aplicado' : '';
       const orderDate = new Date().toLocaleString('es-AR');
       const orderId   = 'ZND-' + Date.now().toString().slice(-8);
 
