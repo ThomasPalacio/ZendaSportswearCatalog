@@ -181,7 +181,7 @@
         "XL"
       ],
       "price": "14999",
-      "sold": false,
+      "sold": true,
       "images": [
         "Images/Catalogo/Remeras/RemeraFrentePolo.png"
       ]
