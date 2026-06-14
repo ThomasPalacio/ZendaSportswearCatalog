@@ -10,7 +10,7 @@
         "XL"
       ],
       "price": "26999",
-      "sold": false,
+      "sold": true,
       "images": [
         "Images/Catalogo/Camperas/CamperaX2.jpg"
       ]
