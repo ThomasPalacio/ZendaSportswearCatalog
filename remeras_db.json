@@ -201,6 +201,49 @@
       ]
     },
     {
+      "id": "penfield_sports_rosa",
+      "name": "Penfield ED Sports Rosa",
+      "type": "remera",
+      "color": "Rosa",
+      "sizes": [
+        "L"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/PenfieldSportsEdPink.png"
+      ]
+    },
+    {
+      "id": "GildanAM",
+      "name": "Gildan Blue AM ",
+      "type": "remera",
+      "color": "Azul Marino",
+      "sizes": [
+        "L"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/GildanAM (2).jpg",
+        "Images/Catalogo/Remeras/GildanAM.jpg"
+      ]
+    },
+    {
+      "id": "Essential_naranja_fruit_and_loom",
+      "name": "Essential Naranja Fruit and Loom",
+      "type": "remera",
+      "color": "Naranja",
+      "sizes": [
+        "L"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraEssentialNaranjaFruit&Loom.png"
+      ]
+    },
+    {
       "id": "remera_1989",
       "name": "Classic Circle Clothing 1989 T.S.",
       "type": "remera",
@@ -967,6 +1010,48 @@
       "sold": false,
       "images": [
         "Images/Catalogo/Remeras/Remera Essential Eddie Bauer.jpg"
+      ]
+    },
+    {
+      "id": "remera_crash_azul",
+      "name": "Remera Crash",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "L"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/crash.png"
+      ]
+    },
+    {
+      "id": "remera_ocean_pacific_azul",
+      "name": "Remera Ocean Pacific",
+      "type": "remera",
+      "color": "Azul",
+      "sizes": [
+        "M"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/RemeraOceanPacific.png"
+      ]
+    },
+    {
+      "id": "remera_sesamo_street",
+      "name": "Remera Sesamo Street",
+      "type": "remera",
+      "color": "Blanco",
+      "sizes": [
+        "L"
+      ],
+      "price": "10999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Remeras/SesamoStreet.png"
       ]
     }
   ]

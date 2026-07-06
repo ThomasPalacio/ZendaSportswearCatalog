@@ -112,6 +112,77 @@
       "images": [
         "Images/Catalogo/Buzos/BuzoVerdeTime&Tru.png"
       ]
+    },
+    {
+      "id": "buzo_essential_azul",
+      "name": "Buzo Essential Azul",
+      "type": "buzo",
+      "color": "Azul",
+      "sizes": [
+        "XL"
+      ],
+      "price": "24999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoEssentialAzulMujer.png"
+      ]
+    },
+    {
+      "id": "buzo_guardians",
+      "name": "Buzo Baseball Guardians",
+      "type": "buzo",
+      "color": "Gris",
+      "sizes": [
+        "L"
+      ],
+      "price": "24999",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoGuardians.png"
+      ]
+    },
+    {
+      "id": "buzo_kenneth_cole",
+      "name": "Buzo Essential Kenneth Cole",
+      "type": "buzo",
+      "color": "Negro",
+      "sizes": [
+        "L"
+      ],
+      "price": "24999",
+      "sold": true,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoKennethCole.png"
+      ]
+    },
+    {
+      "id": "buzo_pink",
+      "name": "Buzo Pink Victoria Secret",
+      "type": "buzo",
+      "color": "Multicolor",
+      "sizes": [
+        "XS"
+      ],
+      "price": "24999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoPinkVictoriaSecret.png"
+      ]
+    },
+    {
+      "id": "buzo_pleasant_valley",
+      "name": "Buzo Pleasant Valley",
+      "type": "buzo",
+      "color": "Azul",
+      "sizes": [
+        "XL"
+      ],
+      "price": "22999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Buzos/BuzoPleasantValley.png",
+        "Images/Catalogo/Buzos/BuzoPleasantValleyBack.png"
+      ]
     }
   ]
 }

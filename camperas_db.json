@@ -44,6 +44,35 @@
       ]
     },
     {
+      "id": "campera_old_navy_celeste",
+      "name": "Campera Old Navy",
+      "type": "campera",
+      "color": "Celeste",
+      "sizes": [
+        "L"
+      ],
+      "price": "24999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Camperas/CamperaOldNavyCeleste.png"
+      ]
+    },
+    {
+      "id": "campera_brave_and_fearless",
+      "name": "Campera Brave and Fearless",
+      "type": "campera",
+      "color": "Negro",
+      "sizes": [
+        "L"
+      ],
+      "price": "25999",
+      "sold": false,
+      "images": [
+        "Images/Catalogo/Camperas/CamperaBraveAndFearless.png",
+        "Images/Catalogo/Camperas/CamperaBraveAndFearless (2).png"
+      ]
+    },
+    {
       "id": "campera_nike_mujer_gris",
       "name": "Campera Nike Mujer",
       "type": "campera",
